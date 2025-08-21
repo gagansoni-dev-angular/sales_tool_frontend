@@ -1,0 +1,84 @@
+@import '../../../../styles/theme.scss';
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1rem 0;
+
+  label {
+    font-weight: 500;
+    margin-right: 0.5rem;
+  }
+
+  select,
+  input[type="date"] {
+    padding: 0.5rem;
+    border: 1px solid map-get($common, border_light);
+    border-radius: 4px;
+    min-width: 180px;
+    font-size: 14px;
+  }
+
+  button {
+    background: map-get($common, button_background) !important;
+    color: map-get($common, button_text_color) !important;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: darken(map-get($common, button_background), 10%) !important;
+    }
+  }
+}
+
+
+/* ================================
+   Report Table Styling
+   ================================ */
+   .table-wrapper {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  
+    thead {
+      background-color: map-get($common, header_color);
+      color: map-get($common, header_text);
+  
+      th {
+        padding: 12px;
+        text-align: left;
+        border: 1px solid map-get($common, border_light);
+        font-weight: 600;
+      }
+    }
+  
+    tbody {
+      tr {
+        &:nth-child(even) {
+          background-color: #f9f9f9;
+        }
+  
+        &:hover {
+          background-color: #f1f1f1;
+        }
+      }
+  
+      td {
+        padding: 10px 12px;
+        border: 1px solid map-get($common, border_light);
+        color: map-get($common, txt_color);
+      }
+    }
+  }

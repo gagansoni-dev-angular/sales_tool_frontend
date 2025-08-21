@@ -1,0 +1,21 @@
+.example-spacer {
+    flex: 1 1 auto;
+}
+
+.mat-toolbar {
+    background: #c02026;
+    color: #ffffff;
+}
+
+.l-btn {
+    margin-left: 5px;
+    background: transparent;
+    color: #ffffff !important;
+}
+
+.toolbar-with-bg {
+    background-image: url('../../../../assets/images/Trademark Logo.png');
+    background-size: cover;
+    background-position: center;
+    height: 90vh;
+}

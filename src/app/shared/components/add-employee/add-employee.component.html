@@ -1,0 +1,318 @@
+<div class="main-container">
+    <mat-card class="main-card">
+        <mat-card-header class="card-head">
+            <div class="head">
+                <div class="back-btn" (click)="goBack()">
+                    
+                    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="arrow_back_ios"></mat-icon>
+                   
+                </div>
+                @if(!view){
+                <div class="head-txt">
+                    {{GlobalConstants.ADD}} {{GlobalConstants.EMPLOYEE}}
+                </div>
+                }
+                @if(view){
+                <div class="head-txt">
+                    {{GlobalConstants.VIEW}} {{GlobalConstants.EMPLOYEE}}
+                </div>
+                }
+            </div>
+            @if(view && !!isHR){
+            <button mat-icon-button class="edit-enable-btn"
+                [matTooltip]="edit ? GlobalConstants.EDIT+' '+GlobalConstants.OFF : GlobalConstants.EDIT "
+                (click)="editForm()">
+                <mat-icon *ngIf="!edit" matTooltip="{{GlobalConstants.EDIT}}">edit</mat-icon>
+                <mat-icon *ngIf="edit" matTooltip="{{GlobalConstants.EDIT}} {{GlobalConstants.OFF}}">edit_off</mat-icon>
+            </button>
+            }
+        </mat-card-header>
+        <mat-card-content>
+            <div class="add-form">
+                <form [formGroup]="employeeForm">
+                    <div class="col-md-12 row">
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="name">{{GlobalConstants.EMPLOYEE}} {{GlobalConstants.NAME}}*</label>
+                            <input [readonly]="!isHR" type="text" class="form-control" id="name" formControlName="name"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.NAME}}">
+                            <small *ngIf="employeeForm.get('name')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.NAME}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="employeeCode">{{GlobalConstants.EMPLOYEE}} {{GlobalConstants.CODE}}*</label>
+                            <input [readonly]="!isHR" type="text" class="form-control" id="employeeCode"
+                                formControlName="employeeCode"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.EMPLOYEE}} {{GlobalConstants.CODE}}">
+                            <small *ngIf="employeeForm.get('employeeCode')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.EMPLOYEE}} {{GlobalConstants.CODE}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="salary">{{GlobalConstants.SALARY}}*</label>
+                            <input [readonly]="!isHR" type="number" class="form-control" id="salary"
+                                formControlName="empSalary"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.SALARY}}">
+                            <small *ngIf="employeeForm.get('empSalary')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.SALARY}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="experience">{{GlobalConstants.EXPERIENCE}}*</label>
+                            <input [readonly]="!isHR" type="number" class="form-control" id="experience"
+                                formControlName="experience"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.EXPERIENCE}}">
+                            <small *ngIf="employeeForm.get('experience')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.EXPERIENCE}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="coreSkill">{{GlobalConstants.CORE_SKILL}}*</label>
+                            <input [readonly]="!isHR" type="text" class="form-control" id="coreSkill"
+                                formControlName="coreSkill"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CORE_SKILL}}">
+                            <small *ngIf="employeeForm.get('coreSkill')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.CORE_SKILL}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="skillset">{{GlobalConstants.SKILLSET}}*</label>
+                            <input [readonly]="!isHR" type="text" class="form-control" id="skillset"
+                                formControlName="skillsSet"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.SKILLSET}}">
+                            <small *ngIf="employeeForm.get('skillsSet')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.SKILLSET}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="profileUrl">{{GlobalConstants.PROFILEURL}}</label>
+                            <input [readonly]="!isHR" type="text" class="form-control" id="profileUrl"
+                                formControlName="profileUrl"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.PROFILEURL}}">
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="doj">{{GlobalConstants.JOINING +' '+GlobalConstants.DATE}}*</label>
+                            <input [readonly]="!isHR" type="date" class="form-control" id="doj"
+                                formControlName="joiningDate"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.JOINING +' '+GlobalConstants.DATE}}">
+                            <small *ngIf="employeeForm.get('joiningDate')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.JOINING +' '+GlobalConstants.DATE}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                
+                        
+                        <div class="form-group mb-3 col-md-6" *ngIf="employeeForm.get('isResign')?.value">
+                            <label for="dor">{{GlobalConstants.RELIEVING +' '+GlobalConstants.DATE}}*</label>
+                            <input [readonly]="!isHR" type="date" class="form-control" id="dor"
+                                formControlName="relievingDate"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.RELIEVING +' '+GlobalConstants.DATE}}">
+                            <small *ngIf="employeeForm.get('relievingDate')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.RELIEVING +' '+GlobalConstants.DATE}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                      
+                     
+        
+                        @if(view){
+                        <div class="form-group mb-3 col-md-12 row">
+                            <div class="col-md-3">
+                                <label for="isActive">{{GlobalConstants.IS_ACTIVE}}</label> &nbsp;
+                                <input type="checkbox" id="isActive" formControlName="isActive"
+                                    (click)="!isHR?false:true">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="isWorking">{{GlobalConstants.WORK}} {{GlobalConstants.STATUS}}</label> &nbsp;
+                                <input type="checkbox" id="isWorking" formControlName="isWorking"
+                                    [ngClass]="{'not-working':!employeeForm?.get('isWorking')?.value}" (click)="false">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="isActive">{{GlobalConstants.RESIGNATION}} {{GlobalConstants.STATUS}}</label> &nbsp;
+                                <input 
+                                    type="checkbox" 
+                                    id="isActive" 
+                                    formControlName="isResign"
+                                    (change)="toggleResign($event)"
+                                    (click)="!isHR?false:true">
+                            </div>
+                           
+                       
+                        </div>
+                        }
+
+                        <!-- <div class="form-group mb-3 col-md-6">
+                            <label for="source">{{GlobalConstants.SOURCE}}*</label>
+                            <mat-form-field appearance="outline" class="full-width">
+                              <mat-label>{{GlobalConstants.SELECT}} {{GlobalConstants.SOURCE}}</mat-label>
+                              <mat-select id="source" formControlName="source">
+                                <mat-option *ngFor="let sourceOption of source" [value]="sourceOption">
+                                  {{sourceOption}}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                            <small *ngIf="employeeForm.get('source')?.errors?.['required'] && isFormInvalid" class="error-msg">
+                              {{GlobalConstants.SOURCE}} {{GlobalConstants.IS_REQUIRED}}
+                            </small>
+                          </div>
+
+                          <div class="form-group mb-3 col-md-6">
+                            <label for="vendor">Vendor</label>
+                            <mat-form-field appearance="outline" class="full-width">
+                              <mat-label>Select Vendor</mat-label>
+                              <mat-select id="vendor" formControlName="vendor" [disabled]="view">
+                                <mat-option value="" disabled selected>Select Vendor</mat-option> 
+                                <mat-option *ngFor="let vendor of vendor" [value]="vendor.id">
+                                  {{ vendor.name }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div> -->
+
+
+
+
+
+                          <div class="form-group mb-3 col-md-6">
+                            <label for="source">{{ GlobalConstants.SOURCE }}*</label>
+                            <mat-form-field appearance="outline" class="full-width">
+                                @if(view) {
+                                    <!-- View Mode: Show formatted source value -->
+                                    <input matInput 
+                                           [value]="formatSourceForDisplay(employeeForm.get('source')?.value)" 
+                                           readonly>
+                                }
+                                @if(!view) {
+                                    <!-- Edit Mode: Original dropdown -->
+                                    <mat-label>{{ GlobalConstants.SELECT }} {{ GlobalConstants.SOURCE }}</mat-label>
+                                    <mat-select id="source" formControlName="source">
+                                        <mat-option *ngFor="let sourceOption of source" [value]="sourceOption">
+                                            {{ formatSourceForDisplay(sourceOption) }}
+                                        </mat-option>
+                                    </mat-select>
+                                    <small *ngIf="employeeForm.get('source')?.errors?.['required'] && isFormInvalid" 
+                                           class="error-msg">
+                                        {{ GlobalConstants.SOURCE }} {{ GlobalConstants.IS_REQUIRED }}
+                                    </small>
+                                }
+                            </mat-form-field>
+                        </div>
+                          
+
+                          
+                          <div class="form-group mb-3 col-md-6">
+                            <label for="vendor">Vendor</label>
+                            <mat-form-field appearance="outline" class="full-width">
+                              <mat-label>Select Vendor</mat-label>
+                              <mat-select id="vendor" formControlName="vendor" [disabled]="view">
+                                <mat-option *ngIf="!vendor.length" disabled>No vendors available</mat-option>
+                                <mat-option *ngFor="let vendor of vendor" [value]="vendor.id">
+                                  {{ vendor.name }}
+                                </mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div>
+                          
+
+
+
+
+
+
+
+
+
+                         
+
+
+                        <div class="col-md-12 form-action" *ngIf="!!isHR">
+                            <button mat-raised-button type="reset" (click)="goBack()"
+                                matTooltip="{{GlobalConstants.CANCEL}}">{{GlobalConstants.CANCEL}}</button>
+                            @if(!view){
+                            <button mat-raised-button (click)="addemployee($event)" class="theme-btn"
+                                matTooltip="{{GlobalConstants.SAVE}}">{{GlobalConstants.SAVE}}</button>
+                            }
+                            @if(view){
+                            <button mat-raised-button class="theme-btn" [disabled]="!edit" (click)="updateEmployee()"
+                                matTooltip="{{GlobalConstants.UPDATE}}">{{GlobalConstants.UPDATE}}</button>
+                            }
+                        </div>
+                    </div>
+                </form>
+                @if(view){
+
+                <div>
+                    <div class="title">
+                        {{GlobalConstants.ACTIVITIES || '-'}}
+                    </div>
+
+                    <div class="mt-2" *ngIf="employeeActivities.length; else noActivity">
+                        @for(a of employeeActivities;track a){
+                            <div class="row col-md-12  activity-block" >
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.ACTIVITY+' '+GlobalConstants.DATE}}</div>
+                                    <div class="a-d-info">
+                                        {{(a.activityDate | date:'dd MMM yyyy') ||'-'}}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.ACTIVITY+' '+GlobalConstants.TIME}}</div>
+                                    <div class="a-d-info">
+                                        {{a.activityStartTime ||'-'}}-{{a.activityEndTime ||'-'}}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.ACTIVITY+' '+GlobalConstants.TYPE}}</div>
+                                    <div class="a-d-info">
+                                        <span [style]="{'background':a.backgroundColour, 'color':a.textColour, 'padding':'5px', 'border-radius':'5px'}">{{a.activityStatus.replace('_',' ') ||'-'}} </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.ACTIVITY+' '+GlobalConstants.TYPE}}</div>
+                                    <div class="a-d-info">
+                                        {{a.activityType.replace('_',' ') ||'-'}}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.CLIENT+' '+GlobalConstants.NAME}}</div>
+                                    <div class="a-d-info">
+                                        {{a.clientName ||'-'}}
+                                    </div>
+                                </div>    
+
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.CREATEDBY}}</div>
+                                    <div class="a-d-info">
+                                        {{a.creatorName ||'-'}}
+                                    </div>
+                                </div>    
+
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.FEEDBACK}}</div>
+                                    <div class="a-d-info">
+                                        {{a.notes ||'-'}}
+                                    </div>
+                                </div>    
+
+                                <div class="col-md-3 d-flex flex-column ac-detail-block">
+                                    <div class="a-d-title">{{GlobalConstants.ACTIVITY +' '+GlobalConstants.DETAILS }}</div>
+                                    <div class="a-d-info">
+                                        {{a.activityDetails ||'-'}}
+                                    </div>
+                                </div>  
+
+                            </div>
+                        }
+                      
+                    </div>
+                    <ng-template #noActivity>
+                        <div class="no-activity">
+                            No Activities
+                        </div>
+                    </ng-template>
+
+
+                </div>
+                }
+
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

@@ -1,0 +1,311 @@
+<div>
+	<div class="fiter-fields">
+		<div class="filterss">
+			<div>
+				<mat-form-field>
+					<mat-label>{{GlobalConstants.SEARCH}}</mat-label>
+					<input matInput #searchBox [(ngModel)]="searchKey" placeholder="Name/Code/Skills" #input>
+					@if (searchKey) {
+					<button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+						<mat-icon>close</mat-icon>
+					</button>
+					}
+				</mat-form-field>
+			</div>
+			<div>
+				<button mat-raised-button [matMenuTriggerFor]="menu">
+					Filters
+					<mat-icon>
+						arrow_drop_down
+					</mat-icon>
+				</button>
+				<mat-menu #menu="matMenu">
+					<!-- <button mat-menu-item>Item 1</button>
+					<button mat-menu-item>Item 2</button> -->
+					<!-- <div mat-menu-item (click)="filtered($event)">
+						<mat-checkbox class="example-margin">Working</mat-checkbox>
+					</div>
+					<div mat-menu-item (click)="filtered($event)">
+						<mat-checkbox class="example-margin">Not Working</mat-checkbox>
+					</div>
+					
+					<div mat-menu-item (click)="filtered($event)"> 
+						<mat-checkbox class="example-margin">Active</mat-checkbox>
+					</div>
+					<div mat-menu-item (click)="filtered($event)">
+						<mat-checkbox class="example-margin">Inactive</mat-checkbox>
+					</div> -->
+					<div class="updated filter main_modal">
+                        <mat-form-field appearance="outline" class="w-full" (click)="filtered($event)">
+                            <mat-label>Name</mat-label>
+                            <input matInput placeholder="Enter Name" [(ngModel)]="filters.name" />
+                        </mat-form-field>
+
+
+
+
+
+						<mat-form-field appearance="outline" class="w-full" (click)="filtered($event)">
+                            <mat-label>Vendor Name</mat-label>
+                            <input matInput placeholder="Enter Vendor Name" [(ngModel)]="filters.vendorName" />
+                        </mat-form-field>
+
+
+
+                        <!-- <mat-form-field appearance="outline" class="w-full" (click)="filtered($event)">
+                            <mat-label>Salary In Range</mat-label>
+                            <div class="salary-range-container" class="w-full" (click)="filtered($event)">
+                                <input matInput type="number" placeholder="Min Salary"
+                                    [(ngModel)]="filters.minSalary" />
+                                <span class="salary-separator">to</span>
+                                <input matInput type="number" placeholder="Max Salary"
+                                    [(ngModel)]="filters.maxSalary" />
+                            </div>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="w-full" (click)="filtered($event)">
+                            <mat-label>Experience In Range</mat-label>
+                            <div class="salary-range-container" class="w-full" (click)="filtered($event)">
+                                <input matInput type="number" placeholder="Min Experience"
+                                    [(ngModel)]="filters.minExperience" />
+                                <span class="salary-separator">to</span>
+                                <input matInput type="number" placeholder="Max Experience"
+                                    [(ngModel)]="filters.maxExperience" />
+                            </div>
+                        </mat-form-field> -->
+
+                        <!-- <mat-form-field appearance="outline" class="w-full" (click)="filtered($event)">
+                            <mat-label>Skill Set</mat-label>
+                            <input matInput placeholder="Enter SkillSet" [(ngModel)]="filters.skillSet" />
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="w-full" (click)="filtered($event)">
+                            <mat-label>Core Skill</mat-label>
+                            <input matInput placeholder="Enter CoreSkill" [(ngModel)]="filters.coreSkill" />
+                        </mat-form-field>
+
+                        <mat-form-field class="w-full" (click)="filtered($event)">
+							<mat-label>Joining Date</mat-label>
+							<mat-date-range-input [rangePicker]="picker">
+								<input matStartDate placeholder="Start date" [(ngModel)]="filters.joiningStartDate">
+								<input matEndDate placeholder="End date" [(ngModel)]="filters.joiningEndDate">
+							</mat-date-range-input>
+							<mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+							<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+							<mat-date-range-picker #picker></mat-date-range-picker>
+						</mat-form-field>
+
+						<mat-form-field class="w-full" (click)="filtered($event)">
+							<mat-label>Relieving Date</mat-label>
+							<mat-date-range-input [rangePicker]="relievingPicker">
+								<input matStartDate placeholder="Start date" [(ngModel)]="filters.relievingStartDate">
+								<input matEndDate placeholder="End date" [(ngModel)]="filters.relievingEndDate">
+							</mat-date-range-input>
+							<mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+							<mat-datepicker-toggle matIconSuffix [for]="relievingPicker"></mat-datepicker-toggle>
+							<mat-date-range-picker #relievingPicker></mat-date-range-picker>
+						</mat-form-field> 
+						<br><br>
+						
+						<mat-form-field class="w-full" (click)="filtered($event)">
+							<mat-label>Resignation Date</mat-label>
+							<mat-date-range-input [rangePicker]="resignationPicker">
+								<input matStartDate placeholder="Start date" [(ngModel)]="filters.resignationStartDate">
+								<input matEndDate placeholder="End date" [(ngModel)]="filters.resignationEndDate">
+							</mat-date-range-input>
+							<mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+							<mat-datepicker-toggle matIconSuffix [for]="resignationPicker"></mat-datepicker-toggle>
+							<mat-date-range-picker #resignationPicker></mat-date-range-picker>
+						</mat-form-field> 
+						<br><br> -->
+
+                        <!-- <mat-form-field appearance="outline" class="w-full" (click)="filtered($event)">
+                            <mat-label>Working Status</mat-label>
+                            <input matInput placeholder="e.g., Remote, Hybrid" [(ngModel)]="filters.workingStatus" />
+                        </mat-form-field> -->
+
+                        <mat-checkbox [(ngModel)]="filters.isActive" class="w-full" (click)="filtered($event)">Is Active</mat-checkbox><br>
+<mat-checkbox [(ngModel)]="filters.isWorking" class="w-full" (click)="filtered($event)">Is Working</mat-checkbox><br>
+
+<mat-checkbox [(ngModel)]="filters.isNotActive" class="w-full" (click)="filtered($event)">Not Active</mat-checkbox><br>
+<mat-checkbox [(ngModel)]="filters.isNotWorking" class="w-full" (click)="filtered($event)">Not Working</mat-checkbox><br>
+
+<mat-checkbox [(ngModel)]="filters.isResign" class="w-full" (click)="filtered($event)">Is Resigned</mat-checkbox><br>
+
+<button mat-raised-button color="primary" class="w-full" (click)="submitFilters()">Submit</button>
+                    </div>
+
+
+
+
+
+
+				</mat-menu>
+
+			</div>
+		</div>
+		@if(userProfile.role.id == 3){
+		<div>
+			<button mat-raised-button class="add-proj-btn" (click)="fileUploadOptions($event)">
+				<div class="btns">
+					<div class="btn-icon">
+						<mat-icon>
+							upload_file
+						</mat-icon>
+					</div>
+					<div>
+						{{GlobalConstants.UPLOAD|| '-'}} {{GlobalConstants.FILE|| '-'}}
+					</div>
+				</div>
+			</button>
+			<button mat-raised-button class="add-proj-btn" (click)="addEmployee()">
+				<div class="btns">
+					<div class="btn-icon">
+						<mat-icon>
+							add
+						</mat-icon>
+					</div>
+					<div>
+						{{GlobalConstants.ADD || '-'}}
+					</div>
+				</div>
+			</button>
+		</div>
+		}
+	</div>
+
+	<div class="mat-elevation-z8 org-list table-container">
+		<table mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)">
+
+			<!-- ID Column -->
+			<ng-container matColumnDef="srno">
+				<th mat-header-cell *matHeaderCellDef> {{GlobalConstants.SRNO}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{ (paginator?.pageIndex || 0)*(paginator?.pageSize || 0)+i+1 }} </td>
+			</ng-container>
+			<!-- Employee Code  -->
+			<ng-container matColumnDef="employeeCode">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.EMPLOYEE}}
+					{{GlobalConstants.CODE}} </th>
+				<td mat-cell *matCellDef="let row"> {{row.employeeCode}} </td>
+			</ng-container>
+			<!-- Name -->
+			<ng-container matColumnDef="name">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.EMPLOYEE}}
+					{{GlobalConstants.NAME}}</th>
+				<td mat-cell *matCellDef="let row">
+					{{row.name}}
+				</td>
+			</ng-container>
+			<!-- lead by -->
+			<ng-container matColumnDef="experience">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.EXPERIENCE}} </th>
+				<td mat-cell *matCellDef="let row"> {{row.experience}} </td>
+			</ng-container>
+			<!-- managed by -->
+			<ng-container matColumnDef="empSalary">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.SALARY}} </th>
+				<td mat-cell *matCellDef="let row"> {{row.empSalary}} </td>
+			</ng-container>
+			<!-- managed by -->
+			<ng-container matColumnDef="skillsSet">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header class="skillset">{{GlobalConstants.SKILLSET}}
+				</th>
+				<td mat-cell *matCellDef="let row" class="skillset"> {{row.skillsSet}} </td>
+			</ng-container>
+			<ng-container matColumnDef="isActive">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.ACTIVE}}
+					{{GlobalConstants.STATUS}} </th>
+				<!-- <td mat-cell *matCellDef="let row">
+					 {{row.isActive? GlobalConstants.ACTIVE : GlobalConstants.NOT+' '+GlobalConstants.ACTIVE}}
+				</td> -->
+				<td mat-cell *matCellDef="let row">
+					<mat-slide-toggle [matTooltip]="row.isActive ? GlobalConstants.ACTIVE:GlobalConstants.DISABLED"
+						[checked]="row?.isActive" (change)="activeChanged($event,row)"></mat-slide-toggle>
+				</td>
+			</ng-container>
+			<ng-container matColumnDef="workingStatus">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.WORK}}
+					{{GlobalConstants.STATUS}} </th>
+				<td mat-cell *matCellDef="let row">
+					{{row.isWorking? GlobalConstants.WORKING : GlobalConstants.NOT+'
+					'+GlobalConstants.STATUS_WORKING.toLowerCase()}}
+				</td>
+			</ng-container>
+			
+			<ng-container matColumnDef="source">
+				<th mat-header-cell *matHeaderCellDef> Source </th>
+				<td mat-cell *matCellDef="let element"> 
+					{{ element.source || 'IN_HOUSE' }} 
+
+				</td>
+			  </ng-container>
+			  
+			  <ng-container matColumnDef="vendorName">
+				<th mat-header-cell *matHeaderCellDef> Vendor Name </th>
+				<td mat-cell *matCellDef="let element"> {{ element.vendorName || '-' }} </td>
+			  </ng-container>
+			  
+			
+
+
+			<ng-container matColumnDef="profileUrl">
+				<th mat-header-cell *matHeaderCellDef class="column-center"> {{GlobalConstants.PROFILEURL}} </th>
+				<td mat-cell *matCellDef="let row" class="column-center">
+					@if(row.profileUrl){
+					<mat-icon class="view-icon" (click)="openProfileUrl(row.profileUrl)"
+						(keypress)="openProfileUrl(row.profileUrl)" (keydown)="openProfileUrl(row.profileUrl)"
+						(keyup)="openProfileUrl(row.profileUrl)"
+						matTooltip="{{GlobalConstants.OPEN}} {{GlobalConstants.PROFILEURL}}">
+						open_in_new
+					</mat-icon>
+					}
+				</td>
+			</ng-container>
+			<!-- Status Column -->
+			<ng-container matColumnDef="action">
+				<th mat-header-cell *matHeaderCellDef class="column-center"> Action </th>
+				<td mat-cell *matCellDef="let row" class="column-center">
+					<mat-icon class="view-icon" matTooltip="Reports" (click)="generateReport(row)">
+						description
+					</mat-icon> &nbsp;
+					@if(userProfile.role.id == 2){
+					<mat-icon class="view-icon" matTooltip="{{GlobalConstants.WORK_HISTORY}}" (click)="workHistory(row)"
+						(keypress)="workHistory(row)" (keydown)="workHistory(row)" (keyup)="workHistory(row)">
+						wysiwyg
+					</mat-icon> &nbsp;
+					}
+
+					<mat-icon class="view-icon"
+						[matTooltip]="userProfile.role.id == 3? GlobalConstants.EDIT+'/'+GlobalConstants.UPDATE:GlobalConstants.VIEW"
+						(click)="viewEmployee(row)" (keypress)="viewEmployee(row)" (keydown)="viewEmployee(row)"
+						(keyup)="viewEmployee(row)">
+						visibility
+					</mat-icon> &nbsp;
+					@if(userProfile.role.id == 3){
+					<mat-icon class="view-icon" matTooltip="{{GlobalConstants.DELETE}}" (click)="deleteEmployee(row)"
+						(keypress)="deleteEmployee(row)" (keydown)="deleteEmployee(row)" (keyup)="deleteEmployee(row)">
+						delete
+					</mat-icon>
+					}
+				</td>
+			</ng-container>
+
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+			<!-- Row shown when there is no matching data. -->
+			<tr class="mat-row" *matNoDataRow>
+				<td class="no-data" [attr.colspan]="displayedColumns.length">{{GlobalConstants.NO_DATA_AVAILABLE ||
+					'-'}}</td>
+					
+			</tr>
+		</table>
+
+	</div>
+
+	<div class="paginator">
+		<mat-paginator #matPaginator [length]="dataLength" (page)="pageChanged($event)" [pageSize]="10"
+			[pageSizeOptions]="[5,10, 25, 50, 100]" aria-label="Select page of users"></mat-paginator>
+	</div>
+
+</div>

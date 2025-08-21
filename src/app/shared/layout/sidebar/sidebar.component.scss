@@ -1,0 +1,62 @@
+@import '../../../shared/styles/theme.scss';
+
+.mdc-list {
+  padding: 0;
+}
+
+mat-list-item {
+  border-radius: 5px;
+  height: 38px !important;
+  margin-bottom: 5px;
+  padding: 5px 2px 5px 8px;
+}
+
+.activeMenu {
+  background: map-get($common , sidebar_active_menu_background);
+
+  .menu-name {
+    color: map-get($common , sidebar_active_menu_text);
+    font-weight: 500;
+  }
+}
+
+.menu-name {
+  font-size: 15px;
+}
+
+.menu-dropdown {
+  cursor: pointer;
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.dropdown-icon {
+  font-size: 20px;
+}
+
+.submenu {
+  padding-left: 16px;
+}
+
+.submenu-item {
+  padding-left: 0;
+
+  mat-list-item {
+    padding-left: 8px;
+    height: 34px !important;
+  }
+}
+
+
+.nested-submenu {
+  padding-left: 8px;
+
+  mat-list-item {
+    padding-left: 8px;
+  }
+}

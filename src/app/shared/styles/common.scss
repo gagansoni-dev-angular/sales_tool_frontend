@@ -1,0 +1,22 @@
+@import './theme.scss';
+
+label{
+    font-weight: 500;
+    color: map-get($common , txt_color );
+    margin-bottom: 10px;
+}
+.error-msg{
+    color: map-get($common, reject_red_color );
+}
+.card-head{
+    padding: 10px;
+    // background: map-get($common , sidebar_background );
+    display: flex;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid map-get($common , sidebar_background );
+}
+.invalid-input{
+    border: 1px solid map-get($common , error_border );
+}

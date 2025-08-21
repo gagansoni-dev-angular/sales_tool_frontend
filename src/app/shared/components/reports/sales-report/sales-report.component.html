@@ -1,0 +1,81 @@
+<h2>Sales Report</h2>
+
+<form [formGroup]="salesForm" (ngSubmit)="fetchSalesReport()" class="sales-form">
+  <mat-form-field appearance="fill">
+    <mat-label>Salesperson</mat-label>
+    <mat-select formControlName="salesPersonId" required>
+      <mat-option [value]="''">Select Salesperson</mat-option>
+      <mat-option *ngFor="let sp of salesPersons" [value]="sp.id">
+        {{ sp.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>From Date</mat-label>
+    <input matInput [matDatepicker]="fromPicker" formControlName="fromDate">
+    <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+    <mat-datepicker #fromPicker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>To Date</mat-label>
+    <input matInput [matDatepicker]="toPicker" formControlName="toDate">
+    <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+    <mat-datepicker #toPicker></mat-datepicker>
+  </mat-form-field>
+
+  <button mat-raised-button color="warn" type="submit" class="report-button">Get Sales Report</button>
+</form>
+
+<!-- Sales Summary -->
+<div *ngIf="salesSummary" class="summary-table">
+  <h3>Sales Summary</h3>
+  <table>
+    <tr>
+      <th>Total Amount</th>
+      <th>Received Amount</th>
+      <th>Expenses</th>
+      <th>Profit</th>
+    </tr>
+    <tr>
+      <td>₹{{ salesSummary.totalAmount }}</td>
+      <td>₹{{ salesSummary.receivedAmount }}</td>
+      <td>₹{{ salesSummary.expenses }}</td>
+      <td>₹{{ salesSummary.profit }}</td>
+    </tr>
+  </table>
+</div>
+
+<!-- Client List -->
+<div *ngIf="clientActivity.activeClients.length || clientActivity.inactiveClients.length" class="summary-table">
+  <h3>Clients</h3>
+
+  <div *ngIf="clientActivity.activeClients.length > 0">
+    <h4>Active Clients</h4>
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Client Name</th>
+      </tr>
+      <tr *ngFor="let client of clientActivity.activeClients; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ client }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div *ngIf="clientActivity.inactiveClients.length > 0">
+    <h4>Inactive Clients</h4>
+    <table>
+      <tr>
+        <th>#</th>
+        <th>Client Name</th>
+      </tr>
+      <tr *ngFor="let client of clientActivity.inactiveClients; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ client }}</td>
+      </tr>
+    </table>
+  </div>
+</div>

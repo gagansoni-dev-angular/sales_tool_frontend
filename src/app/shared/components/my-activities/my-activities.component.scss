@@ -1,0 +1,59 @@
+@import '../../../shared/styles/theme.scss';
+
+.view-icon {
+    cursor: pointer;
+}
+
+.fiter-fields {
+    height: 10vh;
+    display: flex;
+    // justify-content: space-between;
+    align-items: start;
+}
+
+.no-data {
+    text-align: center;
+    color: map-get($common , fade_text_1);
+    font-size: 18px;
+    padding: 10px;
+}
+
+.add-proj-btn {
+    background: map-get($common , button_background) !important;
+    color: map-get($common , button_text_color) !important;
+    margin-right: 5px;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.table-container {
+    height: 69vh;
+    overflow-y: auto;
+}
+
+::ng-deep thead {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1;
+    text-align: center;
+}
+
+.mat-header-cell {
+    min-width: 100px;
+}
+
+.ac-status {
+    padding: 5px;
+    border-radius: 5px;
+    width: fit-content;
+}

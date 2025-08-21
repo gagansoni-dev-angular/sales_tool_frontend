@@ -1,0 +1,78 @@
+@import '../../../shared/styles/theme.scss';
+.view-icon {
+    cursor: pointer;
+}
+
+.fiter-fields {
+    height: 10vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.no-data {
+    text-align: center;
+    color: map-get($common , fade_text_1);
+    font-size: 18px;
+    padding: 10px;
+}
+.add-proj-btn{
+    background: map-get($common , button_background) !important;
+    color: map-get($common , button_text_color) !important;
+    margin-right: 5px;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.table-container {
+    height: 69vh; /* Set the desired height for the table body */
+    overflow-y: auto; /* Enable vertical scrolling for the container */
+  }
+  
+  ::ng-deep thead {
+    position: sticky !important;
+    top: 0 !important;
+    // background-color: white; /* Ensure the background color matches the table */
+    // z-index: 2; /* Ensure the header is above the table body */
+  }
+  
+  .mat-header-cell {
+    min-width: 100px; /* Adjust the width of the header cells as needed */
+  }
+//   .paginator{
+//     position: fixed;
+//     bottom: 1rem;
+//     right: 1rem;
+//   }
+.profit-indicator{
+    height: 2em;
+    display: flex;
+    align-items: center;
+    padding-left: 5px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+.profit{
+    width: 100px;
+}
+.green-flag{
+    background: map-get($common , green_flag );
+}
+.red-flag{
+    background:  map-get($common , red_flag );
+}
+.btn-icn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

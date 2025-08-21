@@ -1,0 +1,77 @@
+// @import '../../styles/theme.scss';
+// .main{
+//     width: 100%;
+//     height: 98vh;
+// }
+// .head{
+//     width: 100%;
+//     height: 75px;
+//     display: flex;
+//     justify-content: space-between;
+// }
+// .body{
+//     height: calc(100% - 75px);
+//     overflow-y: hidden;
+// }
+// .data-container{
+//     height: calc(100% - 50px);
+//     overflow: auto;
+//     width: 100%;
+//     display: flex;
+//     justify-content: space-around;
+// }
+// .head-title-color{
+//     color: map-get($common , header_color );
+// }
+// .card-head{
+//     font-size: 20px;
+//     font-weight: 500;
+// }
+// .close-btn{
+//     display: flex;
+// }
+// .emp-data{
+//     height: 50px;
+// }
+// .emp-name{
+//     font-size: 28px;
+//     font-weight: 500;
+//     color: map-get($common, txt_color );
+// }
+// mat-card{
+//     min-height: 100%;
+//     // border: 1px solid map-get($common, fade_text_2 );
+// }
+// .exin-data-list{
+//     list-style: none;
+//     padding: 0;
+// }
+// .exin-data-list li{
+//     margin: 10px 0;
+//     border-radius: 5px;
+//     padding: 5px;
+//     box-shadow: 1px 1px 5px 1px map-get($common, fade_text_2);
+//     cursor: pointer;
+// }
+// .data-title{
+// font-size: 16px;
+// font-weight: 500;
+// color: map-get($common, txt_color );
+// }
+// .data-info{
+// font-size: 16px;
+// color: map-get($common, txt_color );
+// }
+// .data-card{
+//     width: 48%;
+// }
+
+// .exin-data{
+//     display: grid;
+//     grid-template-columns: repeat(4, 1fr);
+//     gap: 5px;
+//     width: 100%;
+//     margin: 0 5px;
+// }
+// .exin-data-inner{
+// }

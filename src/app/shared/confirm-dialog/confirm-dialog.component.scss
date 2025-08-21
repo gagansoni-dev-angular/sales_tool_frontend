@@ -1,0 +1,214 @@
+@import '../../shared/styles/theme.scss';
+
+.main-dialog {
+    display: flex;
+    flex-direction: column;
+    height: 200px;
+}
+
+.main-dialog-reject {
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    width: 450px;
+}
+
+.dialog-head {
+    width: 100%;
+    height: map-get($width_n_height, dialog_header_height);
+    font-size: 30px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: map-get($common , confirm_head_txt);
+    border-bottom: 1px solid map-get($common , confirm_desc_txt);
+}
+
+.dialog-body {
+    height: calc(100% - (map-get($width_n_height, dialog_header_height) + 5px));
+}
+
+.desc-txt {
+    width: 100%;
+    // height: 50%;
+    height: calc(100% - map-get($width_n_height, action_btn_block_height));
+    font-size: 20px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: map-get($common , confirm_desc_txt);
+}
+
+.action-btns {
+    width: -webkit-fill-available;
+    height: map-get($width_n_height, action_btn_block_height);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.approve-btn {
+    background: map-get($common , button_background) !important;
+    color: map-get($common , button_text_color) !important;
+    margin-right: 5px;
+}
+
+.reject-msg {
+    height: 100px;
+    width: 400px;
+}
+
+.main-dialog-delete {
+    display: flex;
+    flex-direction: column;
+    height: 250px;
+}
+
+.delete-dialog-body {}
+
+.delete-desc-txt {
+    // width: 100%;
+    height: 50%;
+    font-size: 20px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: map-get($common , confirm_desc_txt);
+}
+
+.emp-desc {
+    font-size: 18px;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    color: map-get($common , confirm_desc_txt);
+}
+
+.delete-action {
+    position: absolute;
+    bottom: 0;
+}
+
+
+.main-file-opt-container {
+    height: 250px;
+    width: 400px;
+    // display: flex;
+    // align-items: center;
+    // justify-content: center;
+}
+
+.file-opt-header {
+    //    width: fit-content;
+    //    position: absolute;
+    //    top: 5px;
+    //    right: 15px;
+    height: 20%;
+    display: flex;
+    justify-content: end;
+
+    mat-icon {
+        font-size: 30px;
+        color: map-get($common , fade_text_1);
+        cursor: pointer;
+    }
+}
+
+.file-options {
+    width: 100%;
+    height: 60%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.file-download {
+    background: map-get($common , color_gray);
+    ;
+}
+
+.file-upload {
+    background: map-get($common , button_background);
+}
+
+.file-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.inst-txt {
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+.file-opt-btns {
+    height: 20% !important;
+    position: absolute;
+    bottom: 0;
+    display: flex !important;
+    justify-content: end !important;
+}
+
+.file-name {
+    padding: 0 5px;
+}
+
+.title {
+    font-weight: 500;
+    width: 50%;
+}
+
+.info {
+    width: 50%;
+
+}
+
+.main-dialog-delete-act {
+    display: flex;
+    flex-direction: column;
+    height: 20rem;
+    width: 25rem;
+}
+
+.main-dialog-activity {
+    width: 55vw;
+    height: fit-content;
+}
+
+.activity-details {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    flex-wrap: wrap;
+    padding: 10px;
+    font-size: 16px;
+    // margin: 10px;
+}
+
+.activity-title {
+    width: fit-content;
+    font-weight: 600;
+}
+.activity-status{
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+.activity-close{
+    background: #403f3f8f;
+    color: white;
+    border-radius: 50%;
+    width: 33px;
+    height: 33px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    right: 17px;
+    cursor: pointer;
+}

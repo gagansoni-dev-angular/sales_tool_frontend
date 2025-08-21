@@ -1,0 +1,102 @@
+<div>
+	<div class="fiter-fields">
+		<mat-form-field>
+			<mat-label>Search</mat-label>
+			<input matInput #searchBox [(ngModel)]="searchKey" placeholder="{{GlobalConstants.CLIENT+'/'+GlobalConstants.EMPLOYEE+' '+GlobalConstants.NAME}}">
+			@if (searchKey) {
+			<button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+				<mat-icon>close</mat-icon>
+			</button>
+			}
+		</mat-form-field> &nbsp;
+		<mat-form-field>
+			<mat-label>Enter a date range</mat-label>
+			<mat-date-range-input  [rangePicker]="picker">
+			  <input matStartDate [(ngModel)]="fromDate" placeholder="Start date" (dateChange)="dateSelected(1,$event)">
+			  <input matEndDate [(ngModel)]="toDate" placeholder="End date" (dateChange)="dateSelected(2,$event)">
+			</mat-date-range-input>
+			<!-- <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint> -->
+			<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+			<mat-date-range-picker #picker></mat-date-range-picker>
+		  
+			<!-- @if (range.controls.start.hasError('matStartDateInvalid')) {
+			  <mat-error>Invalid start date</mat-error>
+			}
+			@if (range.controls.end.hasError('matEndDateInvalid')) {
+			  <mat-error>Invalid end date</mat-error>
+			} -->
+			
+		  </mat-form-field>
+		&nbsp;
+		<button *ngIf="fromDate || toDate" mat-icon-button (click)="clearSearch()" matTooltip="{{GlobalConstants.CLEAR_SEARCH}}">
+			<div class="btn-icn">
+				<mat-icon>close</mat-icon>
+			</div>
+		</button>
+		
+	</div>
+
+	<div class="mat-elevation-z8 org-list table-container">
+		<table mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)">
+			<ng-container matColumnDef="srno">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.SRNO}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{ (paginator?.pageIndex || 0)*(paginator?.pageSize || 0)+i+1 }}  </td>
+			</ng-container>
+			<ng-container matColumnDef="activityDate">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.ACTIVITY+' '+GlobalConstants.DATE}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{(row?.activityDate | date:'dd MMM yyyy')|| '-'}} </td>
+			</ng-container>
+			<ng-container matColumnDef="activityType">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.ACTIVITY+' '+GlobalConstants.TYPE}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{row?.activityType ? row?.activityType.replace('_',' '):'-'}} </td>
+			</ng-container>
+            <ng-container matColumnDef="clientName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.CLIENT+' '+GlobalConstants.NAME}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{row?.clientName || '-'}} </td>
+			</ng-container>
+			<ng-container matColumnDef="creatorName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.CREATEDBY}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{row?.creatorName || '-'}} </td>
+			</ng-container>
+            <ng-container matColumnDef="activityStatus">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.ACTIVITY+' '+GlobalConstants.STATUS}} </th>
+				<td mat-cell *matCellDef="let row; let i=index">
+                   <div class="ac-status" [style]="{'background': row.backgroundColour, 'color':row.textColour}">
+                    {{row?.activityStatus || '-'}} 
+                   </div> 
+                </td>
+			</ng-container>
+            <ng-container matColumnDef="activityTime">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.TIME}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{row?.activityStartTime+'-'+row?.activityEndTime || '-'}} </td>
+			</ng-container>
+            <ng-container matColumnDef="employeeName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.EMPLOYEE +' '+GlobalConstants.NAME}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{row?.employeeDetails?.name || '-'}} </td>
+			</ng-container>
+            <ng-container matColumnDef="action">
+				<th mat-header-cell *matHeaderCellDef> {{GlobalConstants.VIEW}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> 
+					<mat-icon class="view-icon" (click)="viewActivity(row)">
+						visibility
+					</mat-icon>
+				</td>
+			</ng-container>
+        
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+			<!-- Row shown when there is no matching data. -->
+			<tr class="mat-row" *matNoDataRow>
+				<td class="no-data" [attr.colspan]="displayedColumns.length">{{GlobalConstants.NO_DATA_AVAILABLE ||
+					'-'}}</td>
+			</tr>
+		</table>
+
+	</div>
+	
+	<div class="paginator">
+		<mat-paginator #matPaginator [length]="dataLength" (page)="pageChanged($event)" [pageSize]="10"
+			[pageSizeOptions]="[5,10, 25, 50, 100]" aria-label="Select page of users"></mat-paginator>
+	</div>
+</div>

@@ -1,0 +1,241 @@
+<div class="main-container">
+    <mat-card class="main-card">
+        <mat-card-header class="card-head">
+            <div class="head">
+                <div class="back-btn" (click)="goBack()">
+                    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="arrow_back_ios"></mat-icon>
+                </div>
+                @if(!view){
+                <div class="head-txt">
+                    {{GlobalConstants.ADD}} {{GlobalConstants.CLIENT}}
+                </div>
+                }
+                @if(view){
+                <div class="head-txt">
+                    {{GlobalConstants.VIEW}} {{GlobalConstants.CLIENT}}
+                </div>
+                }
+            </div>
+            @if(view){
+            <button mat-icon-button class="edit-enable-btn"
+                [matTooltip]="edit ? GlobalConstants.EDIT+' '+GlobalConstants.OFF : GlobalConstants.EDIT "
+                (click)="editForm()">
+                <mat-icon *ngIf="!edit" matTooltip="{{GlobalConstants.EDIT}}">edit</mat-icon>
+                <mat-icon *ngIf="edit" matTooltip="{{GlobalConstants.EDIT}} {{GlobalConstants.OFF}}">edit_off</mat-icon>
+            </button>
+            }
+        </mat-card-header>
+        <mat-card-content>
+            <div class="add-form">
+                <form [formGroup]="clientForm">
+                    <div class="col-md-12 row">
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="name">{{GlobalConstants.CLIENT}} {{GlobalConstants.NAME}}*</label>
+                            <input type="text" class="form-control" id="name" formControlName="name"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CLIENT.toLowerCase()}} {{GlobalConstants.NAME.toLowerCase()}}"
+                                [matAutocomplete]="auto" (keyup.enter)="add($event)">
+
+                            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+                                @for(v of filteredVendors | async; track v){
+                                <mat-option [value]="v.name">
+                                    {{v.name}}
+                                </mat-option>
+                                }
+                            </mat-autocomplete>
+
+                            <!-- <select class="form-control" id="name" formControlName="name" (change)="vendorSelected($event)">
+                                    <option selected hidden disabled value="">{{GlobalConstants.SELECT}} </option>
+                                    <option *ngFor="let v of activeVendors" [value]="v.name">{{v.name}} </option>
+                                </select> -->
+
+                            <small *ngIf="clientForm.get('name')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.NAME}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="clientEmail">{{GlobalConstants.CLIENT}} {{GlobalConstants.EMAIL}}*</label>
+                            <input type="email" class="form-control" id="clientEmail" formControlName="clientEmail"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CLIENT}} {{GlobalConstants.EMAIL}}">
+                            <small *ngIf="clientForm.get('clientEmail')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.CLIENT}} {{GlobalConstants.EMAIL.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                            <small *ngIf="clientForm.get('clientEmail')?.errors?.['email']"
+                                class="error-msg">*{{GlobalConstants.PLEASE_ENTER_VALID_EMAIL}}</small>
+                        </div>
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="phoneNumber">{{GlobalConstants.CONTACT}} {{GlobalConstants.NUMBER}}*</label>
+                            <input type="text" maxlength="10" class="form-control" id="phoneNumber"
+                                formControlName="phoneNumber"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CONTACT.toLowerCase()}} {{GlobalConstants.NUMBER.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('phoneNumber')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.CONTACT}} {{GlobalConstants.NUMBER.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                            <small *ngIf="clientForm.get('phoneNumber')?.errors?.['pattern'] "
+                                class="error-msg">*{{GlobalConstants.DIGITS_ONLY}}</small>
+                        </div>
+
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="contactPersonName">{{GlobalConstants.CONTACT}} {{GlobalConstants.PERSON}}
+                                {{GlobalConstants.NAME}}*</label>
+                            <input type="text" class="form-control" id="contactPersonName"
+                                formControlName="contactPersonName"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CONTACT.toLowerCase()}} {{GlobalConstants.PERSON.toLowerCase()}} {{GlobalConstants.NAME.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('contactPersonName')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.CONTACT}} {{GlobalConstants.PERSON.toLowerCase()}}
+                                {{GlobalConstants.NAME.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="accountPersonName">{{GlobalConstants.ACCOUNT}} {{GlobalConstants.PERSON}}
+                                {{GlobalConstants.NAME}}*</label>
+                            <input type="text" class="form-control" id="accountPersonName"
+                                formControlName="accountPersonName"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.ACCOUNT.toLowerCase()}} {{GlobalConstants.PERSON.toLowerCase()}} {{GlobalConstants.NAME.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('accountPersonName')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.ACCOUNT}} {{GlobalConstants.PERSON.toLowerCase()}}
+                                {{GlobalConstants.NAME.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="accountEmailId">{{GlobalConstants.ACCOUNT}} {{GlobalConstants.EMAIL}}
+                                {{GlobalConstants.ID}}*</label>
+                            <input type="text" class="form-control" id="accountEmailId"
+                                formControlName="accountEmailId"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.ACCOUNT.toLowerCase()}} {{GlobalConstants.EMAIL.toLowerCase()}} {{GlobalConstants.ID.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('accountEmailId')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.ACCOUNT}} {{GlobalConstants.EMAIL.toLowerCase()}}
+                                {{GlobalConstants.ID.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="accountContactNumber">{{GlobalConstants.ACCOUNT}} {{GlobalConstants.CONTACT}}
+                                {{GlobalConstants.NUMBER}}*</label>
+                            <input type="text" class="form-control" id="accountContactNumber"
+                                formControlName="accountContactNumber"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.ACCOUNT.toLowerCase()}} {{GlobalConstants.CONTACT.toLowerCase()}} {{GlobalConstants.NUMBER.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('accountContactNumber')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.ACCOUNT}} {{GlobalConstants.ACCOUNT.toLowerCase()}}
+                                {{GlobalConstants.NUMBER.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+
+
+                        <!-- <div class="form-group mb-3 col-md-6">
+                            <label for="alternativeNumber">{{GlobalConstants.ALTERNATIVE}} {{GlobalConstants.CONTACT}}
+                                {{GlobalConstants.NUMBER}}</label>
+                            <input type="text" maxlength="10" class="form-control" id="alternativeNumber"
+                                formControlName="alternativeNumber"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CONTACT.toLowerCase()}} {{GlobalConstants.NUMBER.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('alternativeNumber')?.errors?.['pattern'] "
+                                class="error-msg">*{{GlobalConstants.DIGITS_ONLY}}</small>
+                        </div> -->
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="gst">{{GlobalConstants.GST}} {{GlobalConstants.NUMBER}}*</label>
+                            <input type="text" class="form-control" id="gst" formControlName="gst"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.GST}} {{GlobalConstants.NUMBER.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('gst')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.GST}} {{GlobalConstants.NUMBER.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="pan">{{GlobalConstants.PAN}} {{GlobalConstants.NUMBER}}*</label>
+                            <input type="text" class="form-control" id="pan" formControlName="pan"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.PAN}} {{GlobalConstants.NUMBER.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('pan')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.PAN}} {{GlobalConstants.NUMBER.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="tan">{{GlobalConstants.TAN}} {{GlobalConstants.NUMBER}}*</label>
+                            <input type="text" class="form-control" id="tan" formControlName="tan"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.TAN}} {{GlobalConstants.NUMBER.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('tan')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.TAN}} {{GlobalConstants.NUMBER.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <mat-form-field appearance="fill" class="full-width">
+                              <mat-select formControlName="status" [disabled]="!edit">
+                                <mat-option value="Active">Active</mat-option>
+                                <mat-option value="Inactive">Inactive</mat-option>
+                              </mat-select>
+                            </mat-form-field>
+                          </div>
+
+
+
+
+
+
+
+                        <div class="form-group mb-3 col-md-12">
+                            <label for="address">{{GlobalConstants.ADDRESS}}*</label>
+                            <textarea class="form-control" id="address" formControlName="address"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.ADDRESS.toLowerCase()}}"></textarea>
+                            <small *ngIf="clientForm.get('address')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.ADDRESS}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+                        <div class="form-group mb-3 col-md-4">
+                            <label for="city">{{GlobalConstants.CITY}}*</label>
+                            <input type="text" class="form-control" id="city" formControlName="city"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CITY.toLowerCase()}} {{GlobalConstants.NAME.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('city')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.CITY}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+                        <div class="form-group mb-3 col-md-4">
+                            <label for="state">{{GlobalConstants.STATE}}*</label>
+                            <input type="text" class="form-control" id="state" formControlName="state"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.STATE.toLowerCase()}} {{GlobalConstants.NAME.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('state')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.STATE}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-4">
+                            <label for="zipCode">{{GlobalConstants.ZIPCODE}}*</label>
+                            <input type="text" maxlength="6" class="form-control" id="zipCode" formControlName="zipCode"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.ZIPCODE.toLowerCase()}} {{GlobalConstants.NAME.toLowerCase()}}">
+                            <small *ngIf="clientForm.get('zipCode')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.ZIPCODE}} {{GlobalConstants.IS_REQUIRED}}</small>
+                            <small *ngIf="clientForm.get('zipCode')?.errors?.['pattern']"
+                                class="error-msg">*{{GlobalConstants.DIGITS_ONLY}}</small>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </mat-card-content>
+        <mat-card-actions>
+
+            <div class="col-md-12 form-action" *ngIf="!isOrgAdmin">
+                <button mat-raised-button type="reset" (click)="goBack()"
+                    matTooltip="{{GlobalConstants.CANCEL}}">{{GlobalConstants.CANCEL}}</button>
+               <!-- Show Save button when in Add mode (view is false) -->
+  <button mat-raised-button *ngIf="!view" (click)="addClient($event)" class="theme-btn"
+  matTooltip="{{GlobalConstants.SAVE}}">
+  {{GlobalConstants.SAVE}}
+</button>
+
+<!-- Show Update button when in View mode (view is true) -->
+<button mat-raised-button *ngIf="view" class="theme-btn" [disabled]="!edit" (click)="updateClient()"
+  matTooltip="{{GlobalConstants.UPDATE}}">
+  {{GlobalConstants.UPDATE}}
+</button>
+            </div>
+        </mat-card-actions>
+    </mat-card>
+</div>

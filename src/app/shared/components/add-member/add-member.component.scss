@@ -1,0 +1,51 @@
+@import '../../../shared/styles/theme.scss';
+
+.form-action{
+    margin-top: 20px;
+    display: flex;
+    justify-content: end;
+    button{
+        margin-left: 10px;
+    }
+}
+
+.head{
+    display: flex;
+    align-items: center;
+}
+.head-txt{
+    font-size: 18px;
+    font-weight: 500;
+    color: map-get($common , txt_color );
+}
+.back-btn{
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    cursor: pointer;
+    color: map-get($common , txt_color );
+}
+.add-form{
+    margin-top: 10px;
+}
+.main-container{
+    height: 100%;
+}
+.main-card{
+    height: 100%;
+}
+
+.edit-enable-btn{
+    position: absolute;
+    right: 45px;
+    display: flex;
+    mat-icon{
+        color:map-get($common, button_background ) !important;;
+    }
+}
+button:disabled{
+    background:map-get($common, disabled_btn_background ) !important;
+}

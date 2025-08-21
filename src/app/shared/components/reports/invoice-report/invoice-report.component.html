@@ -1,0 +1,85 @@
+<h2>Invoice Report</h2>
+
+<form [formGroup]="invoiceForm" (ngSubmit)="fetchReport()" class="filter-form">
+  <mat-form-field appearance="fill">
+    <mat-label>Start Date</mat-label>
+    <input matInput [matDatepicker]="startPicker" formControlName="startDate" />
+    <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+    <mat-datepicker #startPicker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>End Date</mat-label>
+    <input matInput [matDatepicker]="endPicker" formControlName="endDate" />
+    <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+    <mat-datepicker #endPicker></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Client</mat-label>
+    <mat-select formControlName="clientId">
+      <mat-option [value]="''">All Clients</mat-option>
+      <mat-option *ngFor="let client of clients || []" [value]="client.cid">
+        {{ client.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button type="submit" class="report-button">Get Report</button>
+</form>
+
+<!-- Client-specific summary -->
+<div *ngIf="clientSummary" class="summary-box">
+  <h3>Client Summary</h3>
+  <p><strong>Total:</strong> ₹{{ clientSummary.totalAmount }}</p>
+  <p><strong>Received:</strong> ₹{{ clientSummary.paidAmount }}</p>
+  <p><strong>Pending:</strong> ₹{{ clientSummary.remainingAmount }}</p>
+</div>
+
+<!-- Pending Invoices Table -->
+<div *ngIf="pendingInvoices.length > 0" class="table-container">
+  <h4>Pending Invoices</h4>
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>Invoice No</th>
+        <th>Total Amount</th>
+        <th>Paid Amount</th>
+        <th>Remaining Amount</th>
+        <th>Invoice Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let invoice of pendingInvoices">
+        <td>{{ invoice.invoiceNumber }}</td>
+        <td>₹{{ invoice.totalAmount }}</td>
+        <td>₹{{ invoice.paidAmount }}</td>
+        <td>₹{{ invoice.remainingAmount }}</td>
+        <td>{{ invoice.invoiceDate | date }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- All Clients Summary Table -->
+<div *ngIf="allClientsSummary && allClientsSummary.length > 0" class="table-container">
+  <h3>All Clients Summary</h3>
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>Client</th>
+        <th>Total Amount</th>
+        <th>Received Amount</th>
+        <th>Pending Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of allClientsSummary">
+        <td>{{ row.clientName }}</td>
+        <td>₹{{ row.totalAmount }}</td>
+        <td>₹{{ row.paidAmount }}</td>
+        <td>₹{{ row.remainingAmount }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

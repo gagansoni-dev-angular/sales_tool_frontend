@@ -1,0 +1,102 @@
+<!-- <div class="container-fluid">
+    <div class="main">
+        <div class="head col-md-12 mt-2">
+            <div class="col-md-4">
+                <mat-form-field>
+                    <mat-label>Enter a date range</mat-label>
+                    <mat-date-range-input [rangePicker]="picker">
+                        <input matStartDate placeholder="Start date" [(ngModel)]="startDate">
+                        <input matEndDate placeholder="End date" [(ngModel)]="endDate" (dateChange)="dateChange()">
+                    </mat-date-range-input>
+                    <mat-hint>DD/MM/YYYY – DD/MM/YYYY</mat-hint>
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-date-range-picker #picker></mat-date-range-picker>
+                </mat-form-field>
+            </div>
+            <div class="col-md-4 text-center head-title-color">
+                <h3>
+                    {{GlobalConstants.REPORTS}}
+                </h3>
+            </div>
+            <div class="col-md-4 d-flex justify-content-end">
+                <button mat-icon-button class="close-btn" mat-dialog-close>
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+        </div>
+        <div class="body col-md-12">
+            <div class="col-md-12 text-center emp-data">
+                <span class="emp-name">
+                    {{data.emp.employeeCode || '-'}} - {{data.emp.name || '-'}}
+                </span>
+            </div>
+            @if(reportData){
+            <div class="data-container">
+                <div class="data-card ">
+                    <mat-card>
+                        <mat-card-header class="head-title-color card-head"> {{GlobalConstants.INCOME}}
+                        </mat-card-header>
+                        <mat-card-content>
+                            <ul class="exin-data-list">
+                                @for(income of reportData.income; track income){
+                                <li>
+                                    <div class="exin-data">
+                                        <div class="exin-data-inner d-flex flex-column ">
+                                            <span class="data-title"> {{GlobalConstants.CLIENT+'
+                                                '+GlobalConstants.NAME}}</span>
+                                            <span class="data-info"> {{income.clientName || '-'}}</span>
+                                        </div>
+                                        <div class="exin-data-inner d-flex flex-column ">
+                                            <span class="data-title"> {{GlobalConstants.PROJECT+'
+                                                '+GlobalConstants.NAME}}</span>
+                                            <span class="data-info"> {{income.projectName || '-'}}</span>
+                                        </div>
+                                        <div class="exin-data-inner d-flex flex-column ">
+                                            <span class="data-title"> {{GlobalConstants.DURATION}}</span>
+                                            <span class="data-info">
+                                                <div> {{income.projectStartDate | date:'dd MMM yyyy'}} to </div>
+                                                <div>
+                                                    @if(income.projectEndDate){
+                                                        <span>{{income.projectEndDate | date:'dd MMM yyyy'}}</span> 
+                                                    } @else{
+                                                        <span>Now</span>
+                                                    }
+                                                
+                                                </div>
+                                                <div>({{income.noOfDays}} days) </div>
+                                            </span>
+                                        </div>
+                                        <div class="exin-data-inner d-flex flex-column ">
+                                            <span class="data-title"> {{GlobalConstants.TOTAL+'
+                                                '+GlobalConstants.INCOME}}</span>
+                                            <span class="data-info"> {{income.totalIncome || '-'}}</span>
+                                        </div>
+
+                                    </div>
+                                </li>
+                                }
+                            </ul>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+                <div class="data-card ">
+                    <mat-card>
+                        <mat-card-header class="head-title-color card-head"> {{GlobalConstants.EXPENSES}}
+                        </mat-card-header>
+                        <mat-card-content>
+                            <ul class="exin-data-list">
+                                @for(expense of reportData.expenses; track expense){
+                                <li>
+                                    <span class="data-title"> {{GlobalConstants.TOTAL+' '+GlobalConstants.EXPENSES}}
+                                        :</span> <span class="data-info"> {{expense.totalExpenseAmount}}</span>
+                                </li>
+                                }
+                            </ul>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div> -->

@@ -1,0 +1,79 @@
+<div>
+  <mat-nav-list>
+    <!-- Static Menus -->
+    @for (menu of menus; track menu) {
+      <mat-list-item [routerLink]="menu.link" routerLinkActive="activeMenu">
+        <div matListItemTitle class="menu-name" matTooltip="{{ menu.name }}" matTooltipPosition="left">
+          {{ menu.name }}
+        </div>
+      </mat-list-item>
+    }
+
+    <!-- Reports Main Section -->
+    <mat-list-item (click)="toggleReports()" class="menu-dropdown">
+      <div class="menu-toggle">
+        <span class="menu-name" matTooltip="Reports" matTooltipPosition="left">Reports</span>
+        <mat-icon class="dropdown-icon">{{ isReportsOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </div>
+    </mat-list-item>
+
+    <!-- Reports Submenu -->
+    <div *ngIf="isReportsOpen" class="submenu">
+
+      <!-- Employee Report Toggle -->
+      <mat-list-item (click)="toggleEmployeeReport()" class="menu-dropdown submenu-item">
+        <div class="menu-toggle">
+          <span class="menu-name" matTooltip="Employee Report" matTooltipPosition="left">Employee Report</span>
+          <mat-icon class="dropdown-icon">{{ isEmployeeReportOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </div>
+      </mat-list-item>
+
+      <!-- Employee Report Submenu Items -->
+      <div *ngIf="isEmployeeReportOpen" class="nested-submenu">
+        <mat-list-item [routerLink]="'/portal/reports/employee-report/profit'" routerLinkActive="activeMenu">
+          <div class="menu-name" matTooltip="Employee Profit Report" matTooltipPosition="left">
+            Employee Profit Report
+          </div>
+        </mat-list-item>
+
+        <mat-list-item [routerLink]="'/portal/reports/employee-report/shadow-profit'" routerLinkActive="activeMenu">
+          <div class="menu-name" matTooltip="Employee Shadow Profit Report" matTooltipPosition="left">
+            Employee Shadow Profit Report
+          </div>
+        </mat-list-item>
+
+        <mat-list-item [routerLink]="'/portal/reports/employee-report/interview'" routerLinkActive="activeMenu">
+          <div class="menu-name" matTooltip="Employee Interview Report" matTooltipPosition="left">
+            Employee Interview Report
+          </div>
+        </mat-list-item>
+      </div>
+
+      <!-- Invoice Report -->
+      <mat-list-item [routerLink]="'/portal/reports/invoice-report'" routerLinkActive="activeMenu" class="submenu-item">
+        <div class="menu-name" matTooltip="Invoice Report" matTooltipPosition="left">
+          Invoice Report
+        </div>
+      </mat-list-item>
+
+      <!-- Sales Report -->
+      <mat-list-item [routerLink]="'/portal/reports/sales-report'" routerLinkActive="activeMenu" class="submenu-item">
+        <div class="menu-name" matTooltip="Sales Report" matTooltipPosition="left">
+          Sales Report
+        </div>
+      </mat-list-item>
+
+
+   
+
+    </div>
+
+    
+       <!-- Application Setting -->
+<mat-list-item [routerLink]="'/portal/application-setting'" routerLinkActive="activeMenu">
+  <div matListItemTitle class="menu-name" matTooltip="Application Setting" matTooltipPosition="left">
+    Application Setting
+  </div>
+</mat-list-item>
+  </mat-nav-list>
+</div>

@@ -1,0 +1,115 @@
+@import '../../shared/styles/theme.scss';
+
+.main-container {
+    padding: 0 5px;
+    background: map-get($common , sidebar_background );
+}
+
+.table-container {
+    height: 65vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    display: flex;
+}
+
+.fiter-fields {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    height: 13vh;
+}
+
+.dialog-head {
+    width: 100%;
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid map-get($common , confirm_desc_txt);
+    margin-bottom: 5px;
+}
+
+.header-title {
+    color: map-get($common , confirm_head_txt);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.filter-btn {
+    background: map-get($common , button_background) !important;
+    color: map-get($common , button_text_color) !important;
+    margin-right: 5px;
+}
+
+.search-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input[type=date] {
+    border: 1px solid #9e9e9e !important;
+}
+.proj-details-container{
+    display: flex;
+    margin: 20px;
+    background: #ffff;
+    border-radius: 8px;
+}
+.project-details {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    width: 100%;
+    margin: 0 5px;
+}
+
+.project-detail {
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+}
+
+.project-name {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 5px;
+    padding: 0 5px;
+}
+
+.project-detail-title {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.projects-container {
+    overflow-y: auto;
+    height: 86vh;
+}
+
+.green-flag {
+    background: map-get($common, green_flag);
+}
+
+.red-flag {
+    background: map-get($common, red_flag);
+}
+
+.profit-indicator{
+    width: 8px;
+    border-radius: 8px 0 0 8px;
+}
+
+.no-data{
+    // text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: map-get($common, fade_text_1 );
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

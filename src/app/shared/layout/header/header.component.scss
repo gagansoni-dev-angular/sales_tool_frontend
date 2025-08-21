@@ -1,0 +1,76 @@
+@import '../../../shared/styles/theme.scss';
+
+.example-spacer {
+    flex: 1 1 auto;
+  }
+  .mat-toolbar{
+    background: map-get($common, header_color );
+    color: map-get($common, header_text);
+}
+
+.profile-block{
+  height: 9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#profile-pic{
+  cursor: pointer;
+  width: 5rem;
+  height: 5rem;
+  img{
+    width: 5rem;
+    height: 5rem;
+      
+  }
+}
+.profile-det{
+  height: 3rem;
+  width: 100%;
+  text-align: center;
+}
+#user-name{
+  font-size: 16px;
+  font-weight: 500;
+}
+#user-org{
+font-size: 12px;
+}
+.font-color{
+  color: map-get($common, txt_color );
+}
+
+.header-profile-section{
+  cursor: pointer;
+  display: flex;
+  // .header-profile-img{
+  //   display: flex;
+  //   align-items: center;
+  //   img{
+  //     height: 2rem;
+  //   }
+  // }
+  .header-profile-details{
+    display: flex;
+    flex-direction: column;
+  }
+  .p-name{
+    font-size: 16px;
+    height: 1.3rem
+  }
+  .p-role{
+    font-size: 11px;
+    height: 1.5rem
+  }
+}
+.menu-profile-btn{
+  cursor: pointer;
+  margin-left: 10px;
+  img{
+    width: 2rem;
+    height: 2rem;
+
+  }
+}

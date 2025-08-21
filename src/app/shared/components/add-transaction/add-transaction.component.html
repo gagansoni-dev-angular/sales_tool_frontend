@@ -1,0 +1,149 @@
+<div class="main-container">
+    <mat-card class="main-card">
+        <mat-card-header class="card-head">
+            <div class="head">
+                <div class="back-btn" (click)="goBack()">
+                    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="arrow_back_ios"></mat-icon>
+                </div>
+                <div class="head-txt">
+                    {{ GlobalConstants.ADD }} {{ GlobalConstants.TRANSACTION }}
+                </div>
+            </div>
+        </mat-card-header>
+
+        <mat-card-content>
+            <div class="add-form">
+                <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+                    <div class="col-md-12 row">
+                        <!-- Invoice -->
+                        <!-- <div class="form-group mb-3 col-md-6">
+                            <label for="invoice">{{ GlobalConstants.INVOICE }}*</label>
+                            <select class="form-control form-select" id="invoice" formControlName="invoiceId"
+                                [ngClass]="{'invalid-input': transactionForm.get('invoiceId')?.invalid && transactionForm.get('invoiceId')?.touched}">
+                                <option selected hidden disabled value="">
+                                    {{ GlobalConstants.SELECT }} {{ GlobalConstants.INVOICE }}
+                                </option>
+                                <option *ngFor="let invoice of invoices" [value]="invoice.id">
+                                    {{ invoice.invoiceNumber }}
+                                </option>
+                            </select>
+                            <small *ngIf="transactionForm.get('invoiceId')?.hasError('required') && transactionForm.get('invoiceId')?.touched" class="error-msg">
+                                {{ GlobalConstants.REQUIRED }} {{ GlobalConstants.INVOICE }}
+                            </small>
+                        </div> -->
+
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="invoice">{{ GlobalConstants.INVOICE }}*</label>
+                            <!-- <select
+                              class="form-control form-select"
+                              id="invoice"
+                              formControlName="invoiceId"
+                              (change)="getInvoiceDetails(transactionForm.get('invoiceId')?.value)"
+                              [ngClass]="{
+                                'invalid-input': transactionForm.get('invoiceId')?.invalid &&
+                                transactionForm.get('invoiceId')?.touched
+                              }"
+                            >
+                              <option selected hidden disabled value="">
+                                {{ GlobalConstants.SELECT }} {{ GlobalConstants.INVOICE }}
+                              </option>
+                              <option *ngFor="let invoice of invoices" [value]="invoice.id">
+                                {{ invoice.invoiceNumber }}
+                              </option>
+                            </select> -->
+                            <input type="text" class="form-control" id="invoiceNumber" formControlName="invoiceNumber"
+                            placeholder=" {{ GlobalConstants.INVOICE.toLowerCase() }} {{ GlobalConstants.NUMBER.toLowerCase() }}"
+                            [ngClass]="{'invalid-input': transactionForm.get('invoiceNumber')?.invalid && transactionForm.get('invoiceNumber')?.touched}" readonly>
+                     
+                            <small
+                              *ngIf="
+                                transactionForm.get('invoiceNumber')?.hasError('required') &&
+                                transactionForm.get('invoiceNumber')?.touched
+                              "
+                              class="error-msg"
+                            >
+                              {{ GlobalConstants.REQUIRED }} {{ GlobalConstants.INVOICE }}
+                            </small>
+                          </div>
+            
+
+                        <!-- Payment Amount -->
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="paymentAmount">{{ GlobalConstants.PAYMENT }} {{ GlobalConstants.AMOUNT }}*</label>
+                            <input type="number" class="form-control" id="paymentAmount" formControlName="paymentAmount"
+                                placeholder="{{ GlobalConstants.ENTER }} {{ GlobalConstants.PAYMENT.toLowerCase() }} {{ GlobalConstants.AMOUNT.toLowerCase() }}"
+                                [ngClass]="{'invalid-input': transactionForm.get('paymentAmount')?.invalid && transactionForm.get('paymentAmount')?.touched}">
+                            <small *ngIf="transactionForm.get('paymentAmount')?.hasError('required') && transactionForm.get('paymentAmount')?.touched"
+                                class="error-msg">{{ GlobalConstants.REQUIRED }} {{ GlobalConstants.PAYMENT }} {{ GlobalConstants.AMOUNT }}</small>
+                        </div>
+
+                        <!-- Payment Date -->
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="paymentDate">{{ GlobalConstants.PAYMENT }} {{ GlobalConstants.DATE }}*</label>
+                            <input type="date" class="form-control" id="paymentDate" formControlName="paymentDate"
+                                [ngClass]="{'invalid-input': transactionForm.get('paymentDate')?.invalid && transactionForm.get('paymentDate')?.touched}">
+                            <small *ngIf="transactionForm.get('paymentDate')?.hasError('required') && transactionForm.get('paymentDate')?.touched"
+                                class="error-msg">{{ GlobalConstants.REQUIRED }} {{ GlobalConstants.PAYMENT }} {{ GlobalConstants.DATE }}</small>
+                        </div>
+
+                        <!-- Payment Mode -->
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="paymentMode">{{ GlobalConstants.PAYMENT }} {{ GlobalConstants.MODE }}*</label>
+                            <mat-select class="form-control" id="paymentMode" formControlName="paymentMode"
+                                [ngClass]="{'invalid-input': transactionForm.get('paymentMode')?.invalid && transactionForm.get('paymentMode')?.touched}">
+                                <mat-option *ngFor="let mode of paymentModes" [value]="mode">{{ mode | titlecase }}</mat-option>
+                            </mat-select>
+                            <small *ngIf="transactionForm.get('paymentMode')?.hasError('required') && transactionForm.get('paymentMode')?.touched"
+                                class="error-msg">{{ GlobalConstants.REQUIRED }} {{ GlobalConstants.PAYMENT }} {{ GlobalConstants.MODE }}</small>
+                        </div>
+
+                        <!-- Transaction Reference -->
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="transactionReference">{{ GlobalConstants.TRANSACTION }} {{ GlobalConstants.REFERENCE }}</label>
+                            <input type="text" class="form-control" id="transactionReference" formControlName="transactionReference"
+                                placeholder="{{ GlobalConstants.ENTER }} {{ GlobalConstants.TRANSACTION.toLowerCase() }} {{ GlobalConstants.REFERENCE.toLowerCase() }}"
+                                [ngClass]="{'invalid-input': transactionForm.get('transactionReference')?.invalid && transactionForm.get('transactionReference')?.touched}">
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="notes">{{ GlobalConstants.NOTES }}</label>
+                            <textarea class="form-control" id="notes" formControlName="notes"
+                                placeholder="{{ GlobalConstants.ENTER }} {{ GlobalConstants.NOTES.toLowerCase() }}"
+                                [ngClass]="{'invalid-input': transactionForm.get('notes')?.invalid && transactionForm.get('notes')?.touched}"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-12 form-action">
+                        <button mat-raised-button type="reset" (click)="goBack()" matTooltip="{{ GlobalConstants.CANCEL }}">
+                            {{ GlobalConstants.CANCEL }}
+                        </button>
+                        <button mat-raised-button class="theme-btn" type="submit" [disabled]="transactionForm.invalid" matTooltip="{{ GlobalConstants.SAVE }}">
+                            {{ GlobalConstants.SAVE }}
+                        </button>
+                        <!-- <button mat-button type="button" (click)="goBack()"></button> -->
+
+                        <!-- Add Transaction Button -->
+                        <!-- <button mat-raised-button color="primary" (click)="addTransaction()" matTooltip="{{ GlobalConstants.ADD_TRANSACTION }}">
+                            <mat-icon>add</mat-icon> {{ GlobalConstants.ADD }} {{ GlobalConstants.TRANSACTION }}
+                        </button> -->
+                    </div>
+                </form>
+            </div>
+        </mat-card-content>
+
+        <!-- <mat-card-actions>
+            <div class="col-md-12 form-action">
+                <button mat-raised-button type="reset" (click)="goBack()" matTooltip="{{ GlobalConstants.CANCEL }}">
+                    {{ GlobalConstants.CANCEL }}
+                </button>
+                <button mat-raised-button class="theme-btn" type="submit" [disabled]="transactionForm.invalid" matTooltip="{{ GlobalConstants.SAVE }}">
+                    {{ GlobalConstants.SAVE }}
+                </button>
+                <!-- Add Transaction Button --
+                <!-- <button mat-raised-button color="primary" (click)="addTransaction()" matTooltip="{{ GlobalConstants.ADD_TRANSACTION }}">
+                    <mat-icon>add</mat-icon> {{ GlobalConstants.ADD }} {{ GlobalConstants.TRANSACTION }}
+                </button> --
+            </div>
+        </mat-card-actions> -->
+    </mat-card>
+</div>

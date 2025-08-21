@@ -1,0 +1,72 @@
+@import '../../../../styles/theme.scss';
+
+.report-container {
+  padding: 1.5rem;
+
+  mat-card {
+    padding: 1rem 1.5rem;
+
+    mat-card-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: map-get($common, heading_color);
+    }
+  }
+
+  .form-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+
+    mat-form-field {
+      flex: 1 1 220px;
+      min-width: 200px;
+    }
+
+    button {
+      background-color: map-get($common, button_background) !important;
+      color: map-get($common, button_text_color) !important;
+      font-weight: 500;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+
+      &:hover {
+        background-color: darken(map-get($common, button_background), 10%) !important;
+      }
+    }
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+
+    table {
+      width: 100%;
+      min-width: 600px;
+
+      th {
+        font-weight: 600;
+        background-color: map-get($common, table_header_bg);
+        color: map-get($common, table_header_text);
+      }
+
+      td, th {
+        padding: 12px 16px;
+        border-bottom: 1px solid map-get($common, border_light);
+      }
+
+      tr:hover td {
+        background-color: map-get($common, table_row_hover);
+      }
+    }
+  }
+
+  p {
+    margin-top: 1rem;
+    color: map-get($common, text_secondary);
+    font-style: italic;
+  }
+}

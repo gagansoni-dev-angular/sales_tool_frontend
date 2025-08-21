@@ -1,0 +1,186 @@
+<div class="main-container">
+	<div class="dialog-head">
+		<div class="head-divs">
+
+		</div>
+
+		<div class="head-divs header-title">
+			{{GlobalConstants.EMPLOYEE_WORK_HISTORY || ''}}
+		</div>
+		<div class="head-divs ">
+			<button mat-icon-button mat-dialog-close class="close-btn">
+				<mat-icon>close</mat-icon>
+			</button>
+		</div>
+	</div>
+	<!-- <div class="fiter-fields">
+		<div>
+			<mat-form-field>
+				<mat-label>{{GlobalConstants.SEARCH}}</mat-label>
+				<input matInput #searchBox [(ngModel)]="searchKey" placeholder="Ex. Mia" #input>
+				<mat-hint>{{GlobalConstants.SEARCH_HINT}}</mat-hint>
+
+				@if (searchKey) {
+				<button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+					<mat-icon>close</mat-icon>
+				</button>
+				}
+			</mat-form-field>
+		</div>
+	</div>
+	<div class="mat-elevation-z8 org-list table-container">
+		<table mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)">
+
+			<ng-container matColumnDef="srno">
+				<th mat-header-cell *matHeaderCellDef> {{GlobalConstants.SRNO}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{i+1}} </td>
+			</ng-container>
+			<ng-container matColumnDef="clientName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.CLIENT}}
+					{{GlobalConstants.NAME}} </th>
+				<td mat-cell *matCellDef="let row"> {{row.clientName}} </td>
+			</ng-container>
+			<ng-container matColumnDef="projectName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.PROJECTS}}
+					{{GlobalConstants.NAME}}</th>
+				<td mat-cell *matCellDef="let row">{{row.projectName}}</td>
+			</ng-container>
+			<ng-container matColumnDef="leadBy">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.LEADBY}} </th>
+				<td mat-cell *matCellDef="let row"> {{row?.leadBy?.name || '-'}} </td>
+			</ng-container>
+			<ng-container matColumnDef="managedBy">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.MANAGEDBY}} </th>
+				<td mat-cell *matCellDef="let row"> {{row?.managedBy?.name || '-'}} </td>
+			</ng-container>
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+			<tr class="mat-row" *matNoDataRow>
+				<td class="no-data" [attr.colspan]="displayedColumns.length">{{GlobalConstants.NO_DATA_AVAILABLE ||
+					'-'}}</td>
+			</tr>
+		</table>
+
+	</div>
+	<div class="paginator">
+		<mat-paginator #matPaginator [length]="dataLength" (page)="pageChanged($event)" [pageSize]="10"
+			[pageSizeOptions]="[5,10, 25, 50, 100]" aria-label="Select page of users"></mat-paginator>
+	</div> -->
+
+	<div class="projects-container">
+		@if(!employeeProjects.length){
+			<div class="no-data">
+			 {{GlobalConstants.NO_DATA_AVAILABLE}}
+			</div>
+		}
+		 @for(p of employeeProjects; track p){
+		<div class="proj-details-container">
+			<div class="profit-indicator" [ngClass]="p.flagType=='GREEN'?'green-flag':'red-flag'"></div>
+			<div>
+				<div class="project-name"> {{p.projectName+' - '+p.projectType}} </div>
+				<div class="project-details">
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.CLIENT}} {{GlobalConstants.NAME}}
+						</span>
+						<span class="project-detail-value">
+							{{p.clientName || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.LEADBY}}
+						</span>
+						<span class="project-detail-value">
+							{{p?.leadByName || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.MANAGEDBY}}
+						</span>
+						<span class="project-detail-value">
+							{{p?.managedByName || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.SALARY}}
+						</span>
+						<span class="project-detail-value">
+							{{p.employeeSalary || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.SEATING}} {{GlobalConstants.COST}}
+						</span>
+						<span class="project-detail-value">
+							{{p.sittingCharges || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.OTHER}}  {{GlobalConstants.COST}}
+						</span>
+						<span class="project-detail-value">
+							{{p.otherExpenses || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.CLIENT_RATE}}
+						</span>
+						<span class="project-detail-value">
+							{{p.outSourceCost || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.TAX}}%
+						</span>
+						<span class="project-detail-value">
+							{{p.taxPercentage || '--'}}
+						</span>
+					</div>
+
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.TAX}} {{GlobalConstants.AMOUNT}}
+						</span>
+						<span class="project-detail-value">
+							{{p.taxAount || '--'}}
+						</span>
+					</div>
+
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.START}} {{GlobalConstants.DATE}}
+						</span>
+						<span class="project-detail-value">
+							{{(p.startDate | date:'dd MMM yyyy') || '--'}}
+						</span>
+					</div>
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.END}} {{GlobalConstants.DATE}}
+						</span>
+						<span class="project-detail-value">
+							{{(p.endDate | date:'dd MMM yyyy') || '--'}}
+						</span>
+					</div>
+
+					<div class="project-detail" >
+						<span class="project-detail-title">
+							{{GlobalConstants.PROFIT}} {{GlobalConstants.AMOUNT}}
+						</span>
+						<span class="project-detail-value">
+							{{p.profitAmount || '--'}}
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		}
+	</div>
+</div>

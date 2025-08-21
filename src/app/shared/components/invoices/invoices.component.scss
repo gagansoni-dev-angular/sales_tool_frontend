@@ -1,0 +1,127 @@
+@import '../../../shared/styles/theme.scss';
+
+.add-emp{
+    width: fit-content;
+    float: right;
+}
+.add-emp button{
+    margin: 10px
+}
+.buttonImport{
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 7px;
+    text-align: center;
+    transition: box-shadow 200ms cubic-bezier(0, 0, 0.2, 1);
+    background: #c02026;
+    color: #ffffff;
+    border: none;
+}
+
+
+.view-icon {
+    cursor: pointer;
+}
+
+.fiter-fields {
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+.button {
+    align-items: center;
+}
+
+.no-data {
+    text-align: center;
+    color: map-get($common , fade_text_1);
+    font-size: 18px;
+    padding: 10px;
+}
+.add-proj-btn{
+    background: map-get($common , button_background) !important;
+    color: map-get($common , button_text_color) !important;
+    margin-left: 5px;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.table-container {
+    height: 69vh; /* Set the desired height for the table body */
+    overflow-y: auto; /* Enable vertical scrolling for the container */
+  }
+  
+  ::ng-deep thead {
+    position: sticky !important;
+    top: 0 !important;
+    
+  }
+  
+  .mat-header-cell {
+    min-width: 100px; 
+  }
+
+
+.icon{
+    cursor: pointer;
+}
+.cancel-icon{
+    color: map-get($common, reject_red_color );
+}
+
+.red-icon {
+    color: map-get($common, reject_red_color );
+
+  }
+
+.search_filters{
+    display: flex;
+    align-items: center;
+    height: 60px;
+    gap: 22px;
+}
+
+.fiter-fields .mdc-text-field{
+    overflow: unset !important;
+   
+}
+
+.top_filters_btn{
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-top: 8px;
+}
+.download_icon{
+    font-size: 32px; 
+    color: crimson;
+    align-self: flex-end;
+   
+}
+
+.top_filters_btn .download_icon{
+    height: unset !important; 
+    width: unset !important;
+}
+
+.filter_icon{
+    font-size: 32px;
+    align-self: center;
+    color: crimson;
+}
+.fiter-fields .filter_icon{
+    height: unset !important; 
+    width: unset !important;
+}

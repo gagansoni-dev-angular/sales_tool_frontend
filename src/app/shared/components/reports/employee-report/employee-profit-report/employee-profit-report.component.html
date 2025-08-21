@@ -1,0 +1,50 @@
+<div class="report-container">
+  <h2>Employee Profit Report</h2>
+
+  <!-- Filters -->
+  <div class="filters">
+    <label for="empId">Select Employee:</label>
+    <select id="empId" [(ngModel)]="empId">
+      <option [ngValue]="null" disabled >Select employee</option>
+      <option *ngFor="let emp of employeeList" [ngValue]="emp.empId">
+        {{ emp.name }} ({{ emp.employeeCode  }})
+      </option>
+    </select>
+ 
+    <label for="startDate">Start Date:</label>
+    <input type="date" id="startDate" [(ngModel)]="startDate" />
+
+    <label for="endDate">End Date:</label>
+    <input type="date" id="endDate" [(ngModel)]="endDate" />
+
+    <button (click)="fetchProfitReport()">Get Report</button>
+  </div>
+
+  <!-- Report Table -->
+  <table *ngIf="reportData && reportData.length > 0" border="1">
+    <thead>
+      <tr>
+        <th>Employee Name</th>
+        <th>Employee Code</th>
+        <th>Salary</th>
+        <th>Total Received Amount</th>
+        <th>Profit</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of reportData">
+        <td>{{ item.employeeName }}</td>
+        <td>{{ item.employeeCode }}</td>
+        <td>{{ item.totalSalary | currency }}</td>
+        <td>{{ item.totalReceivedAmount | currency }}</td>
+        <td>{{ item.profit | currency }}</td>
+        <td>{{ item.startDate }}</td>
+        <td>{{ item.endDate }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="reportData && reportData.length === 0">No data available for the selected criteria.</p>
+</div>

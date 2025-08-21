@@ -1,0 +1,304 @@
+<div class="container">
+
+    @if(data.type == GlobalConstants.CONFIRM_ORG_REQUEST){
+    <div class="main-dialog">
+        <div class="dialog-head">
+            {{GlobalConstants.PLEASE_CONFIRM || ''}}
+        </div>
+        <div class="dialog-body">
+            <div class="desc-txt">
+                {{GlobalConstants.WANT_TO_APPROVE_ORG || ''}}
+            </div>
+            <div class="action-btns">
+                <button mat-raised-button class="approve-btn" (click)="approve()"
+                    matTooltip="{{GlobalConstants.CONFIRM}}"> {{GlobalConstants.CONFIRM ||
+                    '-'}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.REJECT_ORG_REQUEST){
+    <div class="main-dialog-reject">
+        <div class="dialog-head">
+            {{GlobalConstants.REJECT_ORG_REQUEST || ''}}
+        </div>
+        <div class="dialog-body">
+            <div class="desc-txt">
+
+                <div class="form-group">
+                    <label for="reject-msg">{{GlobalConstants.ENTER_MESSAGE_TO_REJECT || ''}}</label>
+                    <textarea class="form-control reject-msg" id="reject-msg" [(ngModel)]="msg"
+                        placeholder="{{GlobalConstants.ENTER_YOUR_MESSAGE}}"></textarea>
+                    <!-- <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small> -->
+                </div>
+            </div>
+            <div class="action-btns">
+                <button mat-raised-button class="approve-btn" (click)="reject()"
+                    matTooltip="{{GlobalConstants.REJECT}}"> {{GlobalConstants.REJECT ||
+                    '-'}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.ACTIVITY){
+    <div class="main-dialog-activity">
+        <div class="dialog-head activity-head">
+            {{GlobalConstants.ACTIVITY+' '+GlobalConstants.DETAILS || ''}}
+            <mat-icon class="activity-close" mat-dialog-close>close</mat-icon>
+        </div>
+        <div class="dialog-body">
+            <div class="desc-txt">
+                <div class="col-md-12 row">
+
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Activity Status</span>
+                        <span [style]="{'background':data.data.backgroundColour, 'color':data.data.textColour}"
+                            class="activity-status">{{data.data.activityStatus||'--'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Activity Type</span>
+                        <span>{{(data.data.activityType.replace('_',' ') | titlecase )||'--'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Client Name</span>
+                        <span>{{data.data.clientName||'--'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Employee Name</span>
+                        <span>{{data.data.employeeDetails.name||'--'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Activity Date</span>
+                        <span>{{(data.data.activityDate | date:'dd MMM yyyy') || '-'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Activity Time</span>
+                        <span>{{data.data.activityStartTime+'-'+data.data.activityEndTime || '-'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Activity Details</span>
+                        <span>{{data.data.activityDetails||'--'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">Activity Notes</span>
+                        <span>{{data.data.notes||'--'}} </span>
+                    </div>
+                    <div class="activity-details col-md-4">
+                        <span class="activity-title">{{GlobalConstants.CREATEDBY}}</span>
+                        <span>{{data.data.creatorName||'--'}} </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.DISABLE_USER){
+    <div class="main-dialog">
+        <div class="dialog-head">
+            {{GlobalConstants.PLEASE_CONFIRM || ''}}
+        </div>
+        <div class="dialog-body">
+            <div class="desc-txt">
+                {{data.descTxt || ''}}
+            </div>
+            <div class="action-btns">
+                <button mat-raised-button class="approve-btn" (click)="disable()"
+                    matTooltip="{{GlobalConstants.CONFIRM}}"> {{GlobalConstants.CONFIRM ||
+                    '-'}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.UPDATE){
+    <div class="main-dialog">
+        <div class="dialog-head">
+            {{GlobalConstants.UPDATE || ''}} {{data.updateType || ''}}
+        </div>
+        <div class="dialog-body">
+            <div class="desc-txt">
+                {{GlobalConstants.YOU_WANT_UPDATE || ''}} {{data.updateType.toLowerCase() || ''}}?
+            </div>
+            <div class="action-btns">
+                <button mat-raised-button class="approve-btn" (click)="approve()"
+                    matTooltip="{{GlobalConstants.CONFIRM}}"> {{GlobalConstants.UPDATE || ''}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.DELETE+' '+GlobalConstants.EMPLOYEE){
+    <div class="main-dialog-delete">
+        <div class="dialog-head">
+            {{GlobalConstants.DELETE || ''}} {{GlobalConstants.EMPLOYEE || ''}}
+        </div>
+        <div class="delete-dialog-body">
+            <div class="delete-desc-txt">
+                {{GlobalConstants.YOU_WANT_DELETE || ''}} {{GlobalConstants.EMPLOYEE.toLowerCase() || ''}}?
+            </div>
+            <div class="emp-desc">
+                <div>
+                    <span>Name: </span><span>{{data.data.name}} </span>
+                </div>
+                <div>
+                    <span>Employee code: </span><span>{{data.data.employeeCode}} </span>
+                </div>
+            </div>
+            <div class="action-btns delete-action">
+                <button mat-raised-button class="approve-btn" (click)="approve()"
+                    matTooltip="{{GlobalConstants.CONFIRM}}"> {{GlobalConstants.DELETE || ''}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.DELETE+' '+GlobalConstants.VENDOR){
+    <div class="main-dialog-delete">
+        <div class="dialog-head">
+            {{GlobalConstants.DELETE || ''}} {{GlobalConstants.VENDOR || ''}}
+        </div>
+        <div class="delete-dialog-body">
+            <div class="delete-desc-txt">
+                {{GlobalConstants.YOU_WANT_DELETE || ''}} {{GlobalConstants.VENDOR.toLowerCase() || ''}}?
+            </div>
+            <div class="emp-desc">
+
+                <div class="d-flex justify-content-center mt-4">
+                    <div class="">
+                        <h3>
+                            {{data.data.name}}
+                        </h3>
+                    </div>
+                </div>
+            </div>
+            <div class="action-btns delete-action">
+                <button mat-raised-button class="approve-btn" (click)="approve()"
+                    matTooltip="{{GlobalConstants.CONFIRM}}"> {{GlobalConstants.DELETE || ''}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.EMP_FILE){
+    <div class="main-file-opt-container">
+        <div class="file-opt-header">
+            <mat-icon mat-dialog-close>close</mat-icon>
+        </div>
+        <div class="file-options">
+            <div class="file-opt">
+                <button mat-fab class="file-download" (click)="downloadSampleFile()"
+                    [matTooltip]="GlobalConstants.DOWNLOAD">
+                    <!-- href="../../../assets/files/format_csv.csv" -->
+                    <mat-icon>download</mat-icon>
+                </button>
+                <div class="inst-txt">
+                    {{GlobalConstants.SAMPLE}} {{GlobalConstants.FILE}}
+                </div>
+            </div>
+            <div class="file-opt">
+                <button mat-fab class="file-upload" (click)="empFile.click()"
+                    [matTooltip]="GlobalConstants.UPLOAD+' '+GlobalConstants.FILE">
+                    <mat-icon>upload</mat-icon>
+                </button>
+                <input type="file" name="" id="" hidden #empFile (change)="fileSelected($event)">
+                <div class="inst-txt">
+                    {{GlobalConstants.UPLOAD}} {{GlobalConstants.FILE}}
+                </div>
+            </div>
+        </div>
+        <div class="action-btns file-opt-btns">
+            <ng-container *ngIf="file">
+                <span class="file-name">
+                    {{file.name}}
+                </span>
+                <button mat-raised-button class="approve-btn"
+                    matTooltip="{{GlobalConstants.UPLOAD}} {{GlobalConstants.FILE}}" (click)="uploadFile()">
+                    {{GlobalConstants.UPLOAD ||
+                    ''}} {{GlobalConstants.FILE ||
+                    ''}}</button>
+            </ng-container>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.DELETE+' '+GlobalConstants.ACTIVITY){
+    <div class="main-dialog-delete-act">
+        <div class="dialog-head">
+            {{GlobalConstants.DELETE || ''}} {{GlobalConstants.ACTIVITY || ''}}
+        </div>
+        <div class="delete-dialog-body">
+            <div class="delete-desc-txt">
+                {{GlobalConstants.YOU_WANT_DELETE || ''}} {{GlobalConstants.ACTIVITY.toLowerCase() || ''}}?
+            </div>
+            <div class="emp-desc">
+
+                <div class="d-flex">
+                    <div class="title">{{GlobalConstants.DATE}} : </div>
+                    <div class="info">{{(data.data.activityDate | date:'dd MMM yyyy') || '--'}} </div>
+                </div>
+                <div class="d-flex">
+                    <div class="title">{{GlobalConstants.TIME}} : </div>
+                    <div class="info">{{data.data.activityStartTime}}-{{data.data.activityEndTime}} </div>
+                </div>
+                <div class="d-flex">
+                    <div class="title">{{GlobalConstants.EMPLOYEE +" "+GlobalConstants.NAME}} : </div>
+                    <div class="info">{{data.data.employeeDetails.name}} </div>
+                </div>
+                <div class="d-flex">
+                    <div class="title">{{GlobalConstants.CLIENT +" "+GlobalConstants.NAME}} : </div>
+                    <div class="info">{{data.data.clientName || '--'}} </div>
+                </div>
+            </div>
+            <div class="action-btns delete-action">
+                <button mat-raised-button class="approve-btn" (click)="approve()"
+                    matTooltip="{{GlobalConstants.CONFIRM}}"> {{GlobalConstants.DELETE || ''}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if(data.type == GlobalConstants.CANCEL+' '+GlobalConstants.INVOICE){
+    <div class="main-dialog-reject">
+        <div class="dialog-head">
+            {{GlobalConstants.PLEASE_CONFIRM || ''}}
+        </div>
+        <div class="dialog-body">
+
+            <div class="desc-txt">
+                <div class="form-group">
+                    <label for="reject-msg"> {{GlobalConstants.CANCEL+' '+GlobalConstants.INVOICE || ''}}: {{data.invoice.invoiceNumber}}</label>
+                    <textarea class="form-control reject-msg" id="reject-msg" [(ngModel)]="comment"
+                        placeholder="{{GlobalConstants.ENTER_YOUR_MESSAGE}}"></textarea>
+                    <!-- <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small> -->
+                </div>
+            </div>
+            <div class="action-btns">
+                <button mat-raised-button class="approve-btn" (click)="cancelInvoice()"
+                    matTooltip="{{GlobalConstants.CONFIRM}}"> {{GlobalConstants.CONFIRM ||
+                    '-'}}</button>
+                <button mat-raised-button (click)="close()" matTooltip="{{GlobalConstants.CANCEL}}">
+                    {{GlobalConstants.CANCEL || '-'}}</button>
+            </div>
+        </div>
+    </div>
+    }
+
+</div>

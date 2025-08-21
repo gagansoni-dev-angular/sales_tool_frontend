@@ -1,0 +1,37 @@
+@import '../../../styles/theme.scss';
+
+
+.report-button {
+    background-color: map-get($common, button_background) !important;
+    color: map-get($common, button_text_color) !important;
+    margin-top: 15px;
+    font-weight: 600;
+  }
+  
+  .summary-table {
+    margin-top: 30px;
+  
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+  
+      th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+  
+      th {
+        background-color: #f0f0f0;
+      }
+  
+      td {
+        background-color: #fff;
+      }
+    }
+  
+    h4 {
+      margin-top: 20px;
+    }
+  }

@@ -1,0 +1,241 @@
+@import '../../../shared/styles/theme.scss';
+
+.calendar {
+  font-family: Arial, sans-serif;
+}
+.main-calendar-container{
+  height: 100%;
+}
+.header {
+  display: flex;
+  // justify-content: space-between;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0px;
+  width: 100%;
+}
+
+.day {
+  padding: 2px;
+  border: 1px solid #ccc;
+  min-height: 4.7rem;
+  cursor: pointer;
+}
+
+.date {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.weekday {
+  height: 2.5rem;
+  border: 1px solid #c02026;
+  background: #c02026;
+  color: white;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.day-name {
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.prev-dates {
+  background-color: #efefef;
+
+  .date {
+    color: #a3a4a3;
+  }
+
+  .sunday {
+    color: rgb(247 160 160);
+  }
+}
+
+.current-dates {}
+
+.next-dates {
+  background-color: #efefef;
+
+  .date {
+    color: #a3a4a3;
+  }
+}
+
+.popup {
+  width: 500px;
+  height: fit-content;
+  background: #fff;
+  position: absolute;
+  display: none;
+  box-shadow: 0px 0px 27px 6px;
+  border-radius: 1rem;
+  z-index: 1;
+
+  .row {
+    padding: 5px 25px;
+  }
+
+  .form-group {
+    padding: 5px;
+  }
+
+  .arround-div {
+    width: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .date-header-div {
+    width: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .header-date {
+      font-size: larger;
+      font-weight: bold;
+      color: map-get($common, confirm_desc_txt);
+    }
+  }
+
+  .act-form {
+    min-height: 300px;
+
+  }
+  .bottom-btns{
+    text-align: center;
+    padding: 10px;
+    .save-btn{
+      background: map-get($common, button_background) !important;
+      color: map-get($common, button_text_color) !important;
+    }
+  }
+  
+  label{
+    margin-bottom: 2px;
+  }
+
+  hr{
+    margin:0.2rem;
+  }
+}
+
+.bg-color {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: 5px;
+}
+
+.selected-color {
+  border: 3px solid black;
+}
+
+.close-popup {
+  display: flex;
+}
+
+.today {
+  text-shadow: 0 0 3px map-get($common, fade_text_2), 0 0 5px map-get($common, today_background_fade);
+  font-size: xx-large;
+  font-weight: 600;
+  color:#373785;
+  // color:map-get($common, today_font);
+  // background: map-get($common, today_date_background );
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+
+}
+
+.sunday {
+  color: red;
+}
+
+.activity-container {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  height: 100%;
+}
+
+.date-container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.activities {
+  display: flex;
+  flex-direction: row;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.activity {
+  // background: rgb(213, 213, 213);
+  border-radius: 1rem;
+  padding: 0 5px;
+  margin: 1px 1px;
+  font-size: 13px;
+}
+
+.close-act{
+  display: none;
+  background: #0000004f;
+  color: white;
+  border-radius: 50%;
+  position: absolute;
+  margin-left: 0;
+  margin: -22px 0 0 13px;
+}
+
+.creator:hover {
+  .close-act{
+    display: block;
+  }
+}
+
+.field-invalid {
+  border: 1px solid map-get($common, error_border);
+  background: map-get($common, error_background);
+}
+
+.month-navigate{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+  background: map-get($common, scrollbar_background );
+  
+}
+.month-nav-btn{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 35px;
+}
+.month-navigate.nav-prev{
+  border-radius: 8px 0 0 8px;
+}
+.month-navigate.nav-next{
+  border-radius: 0 8px 8px 0;
+}
+.month-navigate:hover{
+  background-color: map-get($common, fade_text_2 );
+}

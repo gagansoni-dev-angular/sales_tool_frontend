@@ -1,0 +1,138 @@
+<div>
+<div class="fiter-fields">
+	<div class="search_filters">
+		<mat-form-field>
+			<mat-label>{{GlobalConstants.SEARCH}}</mat-label>
+			<input matInput #searchBox [(ngModel)]="searchKey"
+				placeholder="{{GlobalConstants.VENDOR+' '+GlobalConstants.NAME}}" #input>
+			@if (searchKey) {
+			<button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+				<mat-icon>close</mat-icon>
+			</button>
+			}
+		</mat-form-field>
+		
+		<mat-form-field>
+			<mat-select placeholder="{{GlobalConstants.SELECT}} {{GlobalConstants.CLIENT}}" [formControl]="client" [(value)]="selectedClient" multiple>
+			  <mat-option *ngFor="let client of clientList" [value]="client">{{client}}</mat-option>
+			</mat-select>
+			@if(!(selectedClient.length === 0)) {
+				<button  matSuffix mat-icon-button aria-label="Clear" (click)="clearSelectedClient()">
+					<mat-icon>close</mat-icon>
+				</button>
+				}
+		  </mat-form-field>
+		  
+
+		<mat-form-field>
+			<mat-select placeholder="{{GlobalConstants.SELECT}} {{GlobalConstants.STATUS}}" [formControl]="status" [(value)]="selectedStatus" multiple>
+			  <mat-option *ngFor="let status of statusList" [value]="status">{{status}}</mat-option>
+			</mat-select>
+			@if(!(selectedStatus.length === 0)) {
+				<button matSuffix mat-icon-button aria-label="Clear" (click)="clearSelectedStatus()">
+					<mat-icon>close</mat-icon>
+				</button>
+				}
+		  </mat-form-field>
+		  <div class="button">
+     
+		  <mat-icon class="filter_icon" type="submit" (click) = "getFilteredInvoice()">filter_list</mat-icon>
+       
+        </div>
+		
+      </div>
+	  <div class="top_filters_btn">
+		<mat-icon class="download_icon" (click) = "downloadExcel()">download</mat-icon>
+
+	  <button mat-raised-button class="add-proj-btn" [matTooltip]="GlobalConstants.ADD" (click)="addInvoice()">
+		  <div class="btns">
+			  <div class="btn-icon">
+				  <mat-icon>
+					  add
+				  </mat-icon>
+			  </div>
+			  <div>
+				  {{GlobalConstants.ADD || '-'}}
+			  </div>
+		  </div>
+	  </button>
+	  </div>
+	</div>
+
+	<div class="mat-elevation-z8 org-list table-container">
+		<table mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)">
+			<ng-container matColumnDef="id">
+				<th mat-header-cell *matHeaderCellDef> {{GlobalConstants.SRNO}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{ (paginator?.pageIndex || 0)*(paginator?.pageSize ||
+					0)+i+1 }} </td>
+			</ng-container>
+			<ng-container matColumnDef="invoiceNumber">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.INVOICE}}
+					{{GlobalConstants.NUMBER}}</th>
+				<td mat-cell *matCellDef="let row">
+					{{row.invoiceNumber || '-'}}
+				</td>
+			</ng-container>
+			<ng-container matColumnDef="clientName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.CLIENT}}
+					{{GlobalConstants.NAME}} </th>
+				<td mat-cell *matCellDef="let row"> {{row.clientName}} </td>
+			</ng-container>
+			<ng-container matColumnDef="invoiceDate">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.INVOICE}}
+					{{GlobalConstants.DATE}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.invoiceDate | date:'dd MMM yyyy'}} </td>
+			</ng-container>
+			<ng-container matColumnDef="dueDate">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.DUE}} {{GlobalConstants.DATE}}
+				</th>
+				<td mat-cell *matCellDef="let row"> {{row.dueDate | date:'dd MMM yyyy'}} </td>
+			</ng-container>
+			<ng-container matColumnDef="invoiceStatus">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.STATUS}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.invoiceStatus.replace('_',' ') }} </td>
+			</ng-container>
+			
+			<ng-container matColumnDef="amount">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.TOTAL}} {{GlobalConstants.AMOUNT}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.totalAmount | number:'1.2-2'}} </td>
+			</ng-container>
+		
+			<ng-container matColumnDef="remainingAmount">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.REMAINING}} {{GlobalConstants.AMOUNT}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.remainingAmount | number:'1.2-2'}} </td>
+			</ng-container>
+			<ng-container matColumnDef="action">
+				<th mat-header-cell *matHeaderCellDef> Action </th>
+				<td mat-cell *matCellDef="let row">
+					<mat-icon (click)="viewInvoice(row)" class="icon">
+						visibility
+					</mat-icon> &nbsp;
+					<mat-icon (click)="cancelInvoice(row)" class="icon cancel-icon" *ngIf="row.invoiceStatus != GlobalConstants.CANCELLED">
+						cancel
+					</mat-icon>
+					<mat-icon (click)="addTransaction(row)" class="icon transaction-icon" *ngIf="row.invoiceStatus != GlobalConstants.CANCELLED && row.invoiceStatus != GlobalConstants.PAID" [ngClass]="{'red-icon': true}">
+						add
+					  </mat-icon>
+				</td>
+			</ng-container>
+
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+			<tr class="mat-row" *matNoDataRow>
+				<td class="no-data" [attr.colspan]="displayedColumns.length">{{GlobalConstants.NO_DATA_AVAILABLE ||
+					'-'}}</td>
+			</tr>
+		</table>
+
+	</div>
+
+	
+
+	<div class="paginator">
+		<mat-paginator #matPaginator [length]="dataLength" (page)="pageChanged($event)" [pageSize]="10"
+			[pageSizeOptions]="[5,10, 25, 50, 100]" aria-label="Select page of users"></mat-paginator>
+	</div>
+
+</div>

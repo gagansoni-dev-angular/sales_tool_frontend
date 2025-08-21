@@ -1,0 +1,144 @@
+@import '../../../shared/styles/theme.scss';
+
+
+mat-card {
+    height: 87vh;
+}
+
+mat-card-content {
+    overflow-y: auto;
+}
+
+.form-action {
+    margin-top: 10px;
+    display: flex;
+    justify-content: end;
+
+    button {
+        margin-left: 10px;
+    }
+}
+
+.head {
+    display: flex;
+    align-items: center;
+}
+
+.add-form {
+    margin-top: 10px;
+}
+
+.form-action {
+    margin-top: 20px;
+    display: flex;
+    justify-content: end;
+
+    button {
+        margin-left: 10px;
+    }
+}
+
+.head {
+    display: flex;
+    align-items: center;
+}
+
+.head-txt {
+    font-size: 18px;
+    font-weight: 500;
+    // color: map-get($common , txt_color );
+}
+
+.back-btn {
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    cursor: pointer;
+    // color: map-get($common , txt_color );
+
+}
+
+.add-form {
+    margin-top: 10px;
+}
+
+.main-container {
+    height: 100%;
+}
+
+.main-card {
+    height: 100%;
+}
+
+.edit-enable-btn {
+    position: absolute;
+    right: 45px;
+    display: flex;
+
+    mat-icon {
+        color: map-get($common, button_background) !important;
+        ;
+    }
+}
+
+button:disabled {
+    background: map-get($common, disabled_btn_background) !important;
+}
+
+.not-working {
+    accent-color: rgb(246, 2, 2);
+}
+.title {
+    font-size: x-large;
+    font-weight: 500;
+    color: map-get($common , txt_color);
+    padding: 5px 14px;
+    border-radius: 4px;
+    background: map-get($common, today_date_background );
+}
+
+th {
+    color: map-get($common , txt_color);
+}
+.no-activity{
+    text-align: center;
+    background: map-get($common,fade_text_1);
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 500;
+    color:  map-get($common, fade_text_2);
+}
+.activity-block{
+    margin: 2px;
+    padding: 4px;
+    border-radius: 8px 4px;
+    background: #f1f1f1;
+}
+.ac-detail-block{
+    padding: 2px;
+}
+.a-d-title{
+    font-size: 18px;
+    font-weight: 600;
+    padding: 2px;
+
+}
+.a-d-info{
+    font-size: 16px;
+}
+select {
+    width: 100%; // Ensures full width for the standard dropdown
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 4px;
+    border: 1px solid #ccc; // Default border style
+    background-color: #fff; // White background for select
+  }
+  
+  select:disabled {
+    background-color: #f5f5f5; // Lighter background for disabled state
+    cursor: not-allowed;
+  }

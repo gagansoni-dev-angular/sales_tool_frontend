@@ -1,0 +1,112 @@
+<div class="container">
+
+    <div class="main-dialog">
+        <div class="dialog-head">
+            {{GlobalConstants.ORG_DETAILS || ''}}
+        </div>
+        <div class="dialog-body">
+            <div class="desc-txt mt-3">
+
+                <div class="col-md-12 row m-2">
+                    <div class="col-md-6 row mb-3">
+                        <div class="col-md-4 details-title">
+                            {{GlobalConstants.NAME}}:
+                        </div>
+                        <div class="col-md-8 detail-desc">
+                            {{data.name}}
+                        </div>
+                    </div>
+                    <div class="col-md-6 row mb-3">
+                        <div class="col-md-4 details-title">
+                            {{GlobalConstants.COMPANY}} {{GlobalConstants.NAME}}:
+                        </div>
+                        <div class="col-md-8 detail-desc">
+                            {{data.companyName}}
+                        </div>
+                    </div>
+                    <div class="col-md-6 row mb-3">
+                        <div class="col-md-4 details-title">
+                            {{GlobalConstants.EMAIL}} {{GlobalConstants.ADDRESS}}:
+                        </div>
+                        <div class="col-md-8 detail-desc">
+                            {{data.email}}
+                        </div>
+                    </div>
+                    <div class="col-md-6 row mb-3">
+                        <div class="col-md-4 details-title">
+                            {{GlobalConstants.CONTACT}} {{GlobalConstants.NUMBER}}:
+                        </div>
+                        <div class="col-md-8 detail-desc">
+                            {{data.phoneNumber}}
+                        </div>
+                    </div>
+                   
+                    <div class="col-md-6 row mb-3">
+                        <div class="col-md-4 details-title">
+                            {{GlobalConstants.DESIGNATION}}:
+                        </div>
+                        <div class="col-md-8 detail-desc">
+                            {{data.designation}}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 row mb-3">
+                        <div class="col-md-4 details-title">
+                            {{GlobalConstants.STATUS}}:
+                        </div>
+                        <div class="col-md-8 detail-desc">
+                            {{data.status}}
+                        </div>
+                    </div>
+                    <div class="col-md-12 mb-3 desc-block">
+                        <div class=" details-title">
+                            {{GlobalConstants.DESCRIPTION}}:
+                        </div>
+                        <div class="detail-desc description">
+                            {{data.compShortDescription}}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="action-btns">
+                <button mat-raised-button class="approve-btn" (click)="approve()"
+                    matTooltip="{{GlobalConstants.APPROVE || '-'}}">
+                    <div class="btns">
+                        <div class="btn-icon">
+                            <mat-icon class="approve-icon">
+                                check
+                            </mat-icon>
+                        </div>
+                        <div>
+                            {{GlobalConstants.APPROVE || '-'}}
+                        </div>
+                    </div>
+
+                </button>
+                <button mat-raised-button class="reject-btn" (click)="reject()"
+                    matTooltip="{{GlobalConstants.REJECT || '-'}}">
+                    <div class="btns">
+                        <div class="btn-icon">
+                            <mat-icon>
+                                close_small
+                            </mat-icon>
+                        </div>
+                        <div>
+                            {{GlobalConstants.REJECT || '-'}}
+                        </div>
+                    </div>
+
+                </button>
+                <button mat-raised-button (click)="cancel()" matTooltip="{{GlobalConstants.CANCEL || '-'}}">
+                    {{GlobalConstants.CANCEL || '-'}}
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div>
+
+    </div>
+</div>

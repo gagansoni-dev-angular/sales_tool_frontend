@@ -1,0 +1,137 @@
+// Custom Theming for Angular Material
+// For more information: https://material.angular.io/guide/theming
+@use '@angular/material' as mat;
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+@import '../src/app/shared/styles/theme.scss';
+
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+$sales-tool-primary: mat.m2-define-palette(mat.$m2-indigo-palette);
+$sales-tool-accent: mat.m2-define-palette(mat.$m2-pink-palette, A200, A100, A400);
+
+// The warn palette is optional (defaults to red).
+$sales-tool-warn: mat.m2-define-palette(mat.$m2-red-palette);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+
+$sales-tool-theme: mat.m2-define-light-theme((color: (primary: $sales-tool-primary,
+        accent: $sales-tool-accent,
+        warn: $sales-tool-warn,
+      ),
+      typography: mat.m2-define-typography-config(),
+      density: 0));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include mat.all-component-themes($sales-tool-theme);
+
+/* You can add global styles to this file, and also import other style files */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Importing Bootstrap SCSS file. */
+@import 'bootstrap/scss/bootstrap';
+
+.form-control {
+  // height: 2.5rem;
+}
+
+select.form-control {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  color: map-get($common, txt_color);
+}
+
+textarea {
+  height: 50px;
+  color: map-get($common, txt_color);
+}
+
+input[type=text] {
+  color: map-get($common, txt_color);
+}
+input[type=date] {
+  color: map-get($common, txt_color);
+}
+.btn-style {
+  border: 1px solid #c02026 !important;
+  color: #c02026 !important;
+}
+
+::-webkit-scrollbar {
+  width: map-get($width_n_height, scrollbar_width);
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: map-get($common, scrollbar_background);
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: map-get($common, scrollbar_thumb);
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: map-get($common, scrollbar_hover);
+}
+
+.theme-btn {
+  background: map-get($common , button_background) !important;
+  color: map-get($common , button_text_color) !important;
+}
+.head-txt{
+  color: map-get($common , confirm_head_txt ) !important;
+}
+.back-btn{
+  color: map-get($common , confirm_head_txt ) !important;
+}
+
+.form-control:focus {
+  border-color: map-get($common, input_border_color );
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.075) inset, 0 0 8px map-get($common, input_border_color );
+  outline: 0 none;
+}
+
+.timepicker__header {
+  background: map-get($common, button_background) !important; 
+}
+.clock-face__number{
+  .active{
+  background: map-get($common, button_background) !important; 
+  }
+}
+.clock-face__clock-hand{
+  background: map-get($common, button_background) !important; 
+}
+.timepicker-button{
+  color: map-get($common, button_background) !important; 
+}
+ngx-material-timepicker-container{
+  --clock-hand-color:map-get($common, button_background) !important; 
+}
+
+.mat-mdc-menu-panel {
+  width: 500px !important; // Change the width
+  max-width: 400px !important;
+}

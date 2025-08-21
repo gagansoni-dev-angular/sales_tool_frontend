@@ -1,0 +1,90 @@
+<div class="main-container">
+    <mat-card class="main-card">
+        <mat-card-header class="card-head">
+            <div class="head">
+                <div class="back-btn" (click)="goBack()">
+                    <!-- <button mat-button (click)="goBack()" matTooltip="{{GlobalConstants.BACK}}"> -->
+                    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="arrow_back_ios"></mat-icon>
+                    <!-- </button> -->
+                </div>
+                <div class="head-txt">
+                    @if(!view){
+                    {{GlobalConstants.ADD}} {{GlobalConstants.MEMBER}}
+                    }
+                    @if(view){
+                    {{GlobalConstants.VIEW}} {{GlobalConstants.MEMBER}}
+                    }
+
+                </div>
+                @if(view){
+                <button mat-icon-button class="edit-enable-btn"
+                    [matTooltip]="edit ? GlobalConstants.EDIT+' '+GlobalConstants.OFF : GlobalConstants.EDIT "
+                    (click)="editForm()">
+                    <mat-icon *ngIf="!edit" matTooltip="{{GlobalConstants.EDIT}}">edit</mat-icon>
+                    <mat-icon *ngIf="edit"
+                        matTooltip="{{GlobalConstants.EDIT}} {{GlobalConstants.OFF}}">edit_off</mat-icon>
+                </button>
+                }
+            </div>
+
+        </mat-card-header>
+        <mat-card-content>
+            <div class="add-form">
+                <form [formGroup]="memberForm">
+                    <div class="col-md-12 row">
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="name">{{GlobalConstants.NAME}}*</label>
+                            <input type="text" class="form-control" id="name" formControlName="name"
+                                placeholder="Enter Name">
+                            <small *ngIf="memberForm.get('name')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.NAME}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="email">{{GlobalConstants.EMAIL}} {{GlobalConstants.ADDRESS}}*</label>
+                            <input type="email" class="form-control" id="email" formControlName="email"
+                                placeholder="Enter email">
+                            <small *ngIf="memberForm.get('email')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.EMAIL}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="number">{{GlobalConstants.CONTACT}} {{GlobalConstants.NUMBER}}*</label>
+                            <input type="text" class="form-control" id="number" maxlength="10" formControlName="phoneNo"
+                                placeholder="Enter Number">
+                            <small *ngIf="memberForm.get('phoneNo')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.CONTACT}} {{GlobalConstants.NUMBER}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                            <small *ngIf="memberForm.get('phoneNo')?.errors?.['pattern'] " class="error-msg">*{{GlobalConstants.DIGITS_ONLY}}</small>
+                        </div>
+                        <div class="form-group mb-3 col-md-6">
+                            <label for="number">{{GlobalConstants.ROLE}}*</label>
+                            <select formControlName="role" type="text" class="form-control" id="number">
+                                <option value="" [selected]="!memberForm?.value?.role" disabled hidden>Select Role
+                                </option>
+                                @for(role of roles;track roles){
+                                <option [ngValue]="role" [selected]="role.id == memberForm?.value?.role?.id">
+                                    {{role.roleName}}
+                                </option>
+                                }
+                            </select>
+                            <small *ngIf="memberForm.get('role')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.ROLE}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="col-md-12 form-action">
+                            <button mat-raised-button type="reset"
+                                (click)="cancel()" matTooltip="{{GlobalConstants.CANCEL}}">{{GlobalConstants.CANCEL}}</button>
+                            @if(!view){
+                            <button mat-raised-button (click)="addMember($event)"
+                                class="theme-btn" matTooltip="{{GlobalConstants.SAVE}}">{{GlobalConstants.SAVE}}</button>
+                            }
+                            @if(view){
+                            <button mat-raised-button (click)="update($event)" [disabled]="!edit"
+                                class="theme-btn" matTooltip="{{GlobalConstants.UPDATE}}">{{GlobalConstants.UPDATE}}</button>
+                            }
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </mat-card-content>
+
+    </mat-card>
+</div>

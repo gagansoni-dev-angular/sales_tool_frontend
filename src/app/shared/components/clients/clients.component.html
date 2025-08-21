@@ -1,0 +1,105 @@
+<div>
+	<div class="fiter-fields">
+		<mat-form-field>
+			<mat-label>{{GlobalConstants.SEARCH}}</mat-label>
+			<input matInput #searchBox [(ngModel)]="searchKey" placeholder="{{GlobalConstants.CLIENT+' '+GlobalConstants.NAME}}" #input>
+			@if (searchKey) {
+			<button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()">
+				<mat-icon>close</mat-icon>
+			</button>
+			}
+		</mat-form-field>
+
+        <!-- Active/Inactive Dropdown -->
+  <mat-form-field appearance="fill" class="status-filter">
+    <mat-label>Status</mat-label>
+    <mat-select [(ngModel)]="statusFilter" (selectionChange)="getAllEmployees()">
+      <mat-option [value]="''">All</mat-option>
+      <mat-option [value]="true">Active</mat-option>
+      <mat-option [value]="false">Inactive</mat-option>
+    </mat-select>
+  </mat-form-field>
+  
+
+		<button mat-raised-button class="add-proj-btn" (click)="addClient()" [matTooltip]="GlobalConstants.ADD">
+            <div class="btns">
+                <div class="btn-icon">
+                    <mat-icon>
+                        add
+                    </mat-icon>
+                </div>
+                <div>
+                    {{GlobalConstants.ADD || '-'}}
+                </div>
+            </div>
+        </button>
+
+	</div>
+
+	<div class="mat-elevation-z8 org-list table-container">
+		<table mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)">
+			<ng-container matColumnDef="id">
+				<th mat-header-cell *matHeaderCellDef> {{GlobalConstants.SRNO}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{ (paginator?.pageIndex || 0)*(paginator?.pageSize || 0)+i+1 }} </td>
+			</ng-container>
+
+			<ng-container matColumnDef="name">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.CLIENT}}
+					{{GlobalConstants.NAME}}</th>
+				<td mat-cell *matCellDef="let row">
+					{{row.name}}
+				</td>
+			</ng-container>
+			<ng-container matColumnDef="accountPersonName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.ACCOUNT}} {{GlobalConstants.PERSON}} </th>
+				<td mat-cell *matCellDef="let row"> {{row.accountPersonName}} </td>
+			</ng-container>
+
+			<ng-container matColumnDef="contactPersonName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.CONTACT}} {{GlobalConstants.PERSON}} </th>
+				<td mat-cell *matCellDef="let row"> {{row.contactPersonName}} </td>
+			</ng-container>
+			<ng-container matColumnDef="phoneNumber">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.CONTACT}} {{GlobalConstants.NUMBER}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.phoneNumber}} </td>
+			</ng-container>
+			<ng-container matColumnDef="alternativeNumber">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.ALTERNATIVE}} {{GlobalConstants.NUMBER}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.alternativeNumber}} </td>
+			</ng-container>
+			<ng-container matColumnDef="clientEmail">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.EMAIL}} {{GlobalConstants.ADDRESS}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.clientEmail}} </td>
+			</ng-container>
+
+			<ng-container matColumnDef="gst">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.GST}} {{GlobalConstants.NUMBER}}</th>
+				<td mat-cell *matCellDef="let row"> {{row.gst}} </td>
+			</ng-container>
+			<ng-container matColumnDef="action">
+				<th mat-header-cell *matHeaderCellDef> Action </th>
+				<td mat-cell *matCellDef="let row">
+					<mat-icon class="view-icon"	[matTooltip]="GlobalConstants.VIEW" (click)="viewClient(row)">
+						visibility
+					</mat-icon> 
+				</td>
+			</ng-container>
+
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+			<!-- Row shown when there is no matching data. -->
+			<tr class="mat-row" *matNoDataRow>
+				<td class="no-data" [attr.colspan]="displayedColumns.length">{{GlobalConstants.NO_DATA_AVAILABLE ||
+					'-'}}</td>
+			</tr>
+		</table>
+
+	</div>
+
+	<div class="paginator">
+		<mat-paginator #matPaginator [length]="dataLength" (page)="pageChanged($event)" [pageSize]="10"
+			[pageSizeOptions]="[5,10, 25, 50, 100]" aria-label="Select page of users"></mat-paginator>
+	</div>
+
+</div>

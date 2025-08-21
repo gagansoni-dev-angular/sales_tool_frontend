@@ -1,0 +1,77 @@
+@import '../../../styles/theme.scss';
+
+
+
+
+
+
+.report-button {
+  background-color: map-get($common, button_background) !important;
+  color: map-get($common, button_text_color) !important;
+  margin-top: 10px;
+}
+.filter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+
+  mat-form-field {
+    min-width: 220px;
+    flex: 1;
+  }
+}
+
+.summary-box {
+  background-color: map-get($common, emp_details_background);
+  padding: 1rem;
+  border-left: 4px solid map-get($common, button_background);
+  margin-top: 1.5rem;
+
+  p {
+    margin: 4px 0;
+    font-weight: 500;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+
+  thead {
+    background-color: map-get($common, fade_text_2);
+
+    th {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 2px solid #ccc;
+      font-weight: bold;
+      color: map-get($common, txt_color);
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #eee;
+
+      &:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      &:hover {
+        background-color: #f1f1f1;
+      }
+
+      td {
+        padding: 10px;
+        color: map-get($common, txt_color);
+      }
+    }
+  }
+}

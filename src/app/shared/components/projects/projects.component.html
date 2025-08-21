@@ -1,0 +1,172 @@
+<div>
+	<div class="fiter-fields">
+		<div>
+			<mat-form-field>
+				<mat-label>{{GlobalConstants.SEARCH}}</mat-label>
+				<input matInput #searchBox [(ngModel)]="searchKey" placeholder="{{GlobalConstants.PROJECT+'/'+GlobalConstants.CLIENT+' '+GlobalConstants.NAME}}">
+				@if (searchKey) {
+				<button matSuffix mat-icon-button aria-label="Clear" (click)="clearSearch()"  matTooltip="{{GlobalConstants.CLEAR_SEARCH}}">
+					<mat-icon>close</mat-icon>
+				</button>
+				}
+			</mat-form-field> &nbsp;
+			<mat-form-field>
+				<mat-label>Enter a date range</mat-label>
+				<mat-date-range-input  [rangePicker]="picker">
+				  <input matStartDate [(ngModel)]="fromDate" placeholder="Start date" (dateChange)="dateSelected(1,$event)">
+				  <input matEndDate [(ngModel)]="toDate" placeholder="End date" (dateChange)="dateSelected(2,$event)">
+				</mat-date-range-input>
+				<!-- <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint> -->
+				<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+				<mat-date-range-picker #picker></mat-date-range-picker>
+			  
+				<!-- @if (range.controls.start.hasError('matStartDateInvalid')) {
+				  <mat-error>Invalid start date</mat-error>
+				}
+				@if (range.controls.end.hasError('matEndDateInvalid')) {
+				  <mat-error>Invalid end date</mat-error>
+				} -->
+			  </mat-form-field>
+
+
+			  <mat-form-field>
+				<mat-label>Project Type</mat-label>
+				<mat-select [(ngModel)]="selectedType" (selectionChange)="onTypeChange()" placeholder="Select type">
+				  <mat-option value="">All</mat-option>
+				  <mat-option value="FIXED BUDGET">Fixed Budget</mat-option>
+				  <mat-option value="CONTRACT">Contract</mat-option>
+				</mat-select>
+			  </mat-form-field>
+			
+			&nbsp;
+
+			<button mat-icon-button (click)="clearSearch()" matTooltip="{{GlobalConstants.CLEAR_SEARCH}}">
+				<div class="btn-icn">
+					<mat-icon>close</mat-icon>
+				</div>
+			</button>
+		</div>
+		<div>
+			<button mat-raised-button class="add-proj-btn" (click)="addProject()">
+				<div class="btns">
+					<div class="btn-icon">
+						<mat-icon>
+							add
+						</mat-icon>
+					</div>
+					<div>
+						{{GlobalConstants.ADD || '-'}}
+					</div>
+				</div>
+			</button>
+		</div>
+	</div>
+
+	<div class="mat-elevation-z8 table-container">
+		<table mat-table [dataSource]="dataSource" matSort (matSortChange)="sortData($event)">
+
+			<!-- ID Column -->
+			<ng-container matColumnDef="srno">
+				<th mat-header-cell *matHeaderCellDef> {{GlobalConstants.SRNO}} </th>
+				<td mat-cell *matCellDef="let row; let i=index"> {{ (paginator?.pageIndex || 0)*(paginator?.pageSize || 0)+i+1 }}  </td>
+			</ng-container>
+
+			<!-- Name  -->
+			<ng-container matColumnDef="projectName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header> {{GlobalConstants.PROJECT}}
+					{{GlobalConstants.NAME}} </th>
+				<td mat-cell *matCellDef="let row" >
+					<div class="profit-indicator" [ngClass]="row.flagType == 'GREEN'?'green-flag':row.flagType == 'RED'?'red-flag':''"> {{row.projectName}}</div> </td>
+			</ng-container>
+
+			<!-- Type -->
+			<ng-container matColumnDef="type">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.PROJECT}} Type</th>
+				<td mat-cell *matCellDef="let row"> {{row.type}} </td>
+			</ng-container>
+
+			<ng-container matColumnDef="startDate">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.START_DATE}}</th>
+				<td mat-cell *matCellDef="let row"> {{ row.startDate | date:'dd MMM yyyy' }} </td>
+			  </ng-container>
+			  
+			  <ng-container matColumnDef="expectedEndDate">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>{{GlobalConstants.END_DATE}}</th>
+				<td mat-cell *matCellDef="let row"> {{ row.expectedEndDate | date:'dd MMM yyyy' }} </td>
+			  </ng-container>
+
+
+
+
+
+
+
+
+
+
+
+
+			<ng-container matColumnDef="minimumExpected">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header class="profit">{{GlobalConstants.MINIMUM}} {{GlobalConstants.EXPECTED}} {{GlobalConstants.PROFIT}}</th>
+				<td mat-cell *matCellDef="let row" class="profit"> {{row.minimumExpected}} </td>
+			</ng-container>
+			<ng-container matColumnDef="actualProfit">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header class="profit">{{GlobalConstants.ACTUAL}} {{GlobalConstants.PROFIT}}</th>
+				<td mat-cell *matCellDef="let row" class="profit"> {{row.actualProfit}} </td>
+			</ng-container>
+			<!-- lead by -->
+			<ng-container matColumnDef="leadBy">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>Lead By </th>
+				<td mat-cell *matCellDef="let row"> {{row?.leadBy?.name || '-'}} </td>
+			</ng-container>
+			<!-- managed by -->
+			<ng-container matColumnDef="managedBy">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>Managed By </th>
+				<td mat-cell *matCellDef="let row"> {{row.managedBy.name || '-'}} </td>
+			</ng-container>
+			<!-- managed by -->
+			<ng-container matColumnDef="clientName">
+				<th mat-header-cell *matHeaderCellDef mat-sort-header>Client Name </th>
+				<td mat-cell *matCellDef="let row"> {{row.clientName}} </td>
+			</ng-container>
+			<!-- Status Column -->
+			<ng-container matColumnDef="action">
+				<th mat-header-cell *matHeaderCellDef> Action </th>
+				<td mat-cell *matCellDef="let row">
+				  <!-- View Icon -->
+				  <mat-icon class="view-icon" (click)="viewProject(row)">
+					visibility
+				  </mat-icon>
+			  
+				  <!-- Show red + icon button only for FIXED BUDGET -->
+				  <button
+					*ngIf="row.type === 'FIXED BUDGET'"
+					mat-icon-button
+					color="warn"
+					matTooltip="Add Milestone"
+					(click)="openAddMilestoneDialog(row.id)"
+				  >
+					<mat-icon>add</mat-icon>
+				  </button>
+				</td>
+			  </ng-container>
+
+			<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+			<tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+			<!-- Row shown when there is no matching data. -->
+			<tr class="mat-row" *matNoDataRow>
+				<td class="no-data" [attr.colspan]="displayedColumns.length">{{GlobalConstants.NO_DATA_AVAILABLE ||
+					'-'}}</td>
+			</tr>
+		</table>
+
+
+	</div>
+	<div class="paginator">
+		<mat-paginator #matPaginator [length]="dataLength" (page)="pageChanged($event)" [pageSize]="10"
+			[pageSizeOptions]="[5,10, 25, 50, 100]" aria-label="Select page of users"></mat-paginator>
+	</div>
+
+
+</div>

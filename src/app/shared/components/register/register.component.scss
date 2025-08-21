@@ -1,0 +1,30 @@
+@import '../../../shared/styles/theme.scss';
+.divider:after,
+.divider:before {
+content: "";
+flex: 1;
+height: 1px;
+background: #eee;
+}
+.h-custom {
+height: calc(100% - 73px);
+}
+@media (max-width: 450px) {
+.h-custom {
+height: 100%;
+}
+}
+.btn{
+    background: #c02026;
+    color: #ffffff;
+}
+mat-form-field{
+    width: 100%;
+}
+.form-group{
+    margin-top: 5px;
+}
+.register-button{
+    background:map-get($common, button_background ) !important;
+    color:map-get($common, button_text_color ) !important;
+}

@@ -1,0 +1,155 @@
+
+@import '../../../shared/styles/theme.scss';
+
+.form-action{
+    // margin-top: 10px;
+    display: flex;
+    justify-content: end;
+    button{
+        margin-left: 10px;
+    }
+}
+mat-card{
+    height: 87vh;
+}
+mat-card-content{
+    overflow-y: auto;
+}
+.head{
+    display: flex;
+    align-items: center;
+}
+.add-form{
+    margin-top: 10px;
+}
+.float-right{
+    width: fit-content;
+    float: right;
+}
+.add-emp-btn{
+    background:map-get($common, button_background ) !important;
+    color:map-get($common, button_text_color ) !important;
+}
+.icn-btn{
+    display: flex;
+    align-items: center;
+}
+.add-proj-btn{
+    background:map-get($common, button_background ) !important;
+    color:map-get($common, button_text_color ) !important;
+}
+.emp-details0{
+    background: map-get($common, emp_details_background );
+    border-radius: 5px;
+    margin: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+// .emp-details1{
+//     // display: flex;
+// }
+.emp-details2{
+    width: 17%;
+    margin-right: 5px;
+}
+.add-emp-head{
+ height: 60px; 
+ display: flex;
+ justify-content: space-between; 
+ align-items: center; 
+ position: sticky;
+ top: 0;
+ background: #ffff;
+ z-index: 1;
+ .title{
+    font-size: x-large;
+    font-weight: 500;
+    color: map-get($common , txt_color );
+ }
+}
+
+.add-emp-field{
+    border-radius: 0;
+}
+.add-emp-group{
+    padding: 1px;
+}
+.remove-btn-container{
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+.remove-btn{
+    width: fit-content;
+    float: right;
+    z-index: 0;
+}   
+
+.back-btn{
+    width: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    cursor: pointer;
+}
+.head{
+    display: flex;
+    align-items: center;
+}
+.head-txt{
+    font-size: 18px;
+    font-weight: 500;
+    color: map-get($common , txt_color );
+}
+
+.field-invalid{
+    border: 1px solid map-get($common, error_border );
+    background: map-get($common, error_background );
+}
+.edit-enable-btn{
+    position: absolute;
+    right: 45px;
+    display: flex;
+    mat-icon{
+        color:map-get($common, button_background ) !important;;
+    }
+}
+button:disabled{
+    background:map-get($common, disabled_btn_background ) !important;
+}
+
+.head{
+    display: flex;
+    align-items: center;
+}
+.head-txt{
+    font-size: 18px;
+    font-weight: 500;
+    color: map-get($common , txt_color );
+}
+
+th{
+    color: map-get($common , txt_color );
+}
+
+.green-flag{
+    background: map-get($common , green_flag );
+}
+.red-flag{
+    background:  map-get($common , red_flag );
+}
+.profilt-amount{
+    text-align: center;
+    border-radius: map-get($width_n_height , _5px_border_radius )
+}
+.form-control.skillName{
+    margin-left: 0;
+}
+.remove-skill:disabled {
+    background-color: transparent !important;
+}

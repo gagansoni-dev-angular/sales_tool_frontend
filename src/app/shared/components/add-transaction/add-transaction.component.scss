@@ -1,0 +1,108 @@
+@import '../../../shared/styles/theme.scss';
+
+.form-action {
+  display: flex;
+  justify-content: end;
+
+  button {
+    margin-left: 10px;
+  }
+}
+
+mat-card {
+  height: 87vh;
+}
+
+mat-card-content {
+  overflow-y: auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+}
+
+.add-transaction-field {
+  margin-top: 10px;
+}
+
+.float-right {
+  width: fit-content;
+  float: right;
+}
+
+.add-transaction-btn {
+  background: map-get($common, button_background) !important;
+  color: map-get($common, button_text_color) !important;
+}
+
+.icn-btn {
+  display: flex;
+  align-items: center;
+}
+
+.transaction-details {
+  background: map-get($common, emp_details_background);
+  border-radius: 5px;
+  margin: auto;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.transaction-field {
+  border-radius: 0;
+}
+
+.remove-btn-container {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+
+.remove-btn {
+  width: fit-content;
+  float: right;
+  z-index: 0;
+}
+
+.back-btn {
+  width: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.head-txt {
+  font-size: 18px;
+  font-weight: 500;
+  color: map-get($common, txt_color);
+}
+
+.field-invalid {
+  border: 1px solid map-get($common, error_border);
+  background: map-get($common, error_background);
+}
+
+button:disabled {
+  background: map-get($common, disabled_btn_background) !important;
+}
+
+th {
+  color: map-get($common, txt_color);
+}
+
+.green-flag {
+  background: map-get($common, green_flag);
+}
+
+.red-flag {
+  background: map-get($common, red_flag);
+}
+
+.transaction-notes {
+  text-align: center;
+  border-radius: map-get($width_n_height, _5px_border_radius);
+}

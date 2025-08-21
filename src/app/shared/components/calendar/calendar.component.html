@@ -1,0 +1,216 @@
+<div class="main-calendar-container">
+  <div class="calendar">
+    <div class="header">
+      <!-- <button mat-raised-button (click)="previousMonth()">Previous</button> -->
+      <h2>{{ monthNames[currentMonth] }} {{ currentYear }}</h2>
+      <!-- <button mat-raised-button (click)="nextMonth()">Next</button> -->
+    </div>
+
+    <div class="d-flex flex-row justify-content-between">
+      <div class="month-navigate nav-prev" (click)="previousMonth()" id="prev-month"
+        matTooltip="{{GlobalConstants.PREVIOUS+' '+GlobalConstants.MONTH}}" matTooltipPosition="after">
+        <div class="month-nav-btn">
+          <mat-icon>
+            keyboard_double_arrow_left
+          </mat-icon>
+        </div>
+
+      </div>
+      <div class="days">
+        @for(d of days; track d){
+        <div class="weekday">
+          <div class="day-name">
+            {{d}}
+          </div>
+        </div>
+        }
+        <div *ngFor="let day of daysInMonth; let i=index" class="day {{day.class}}"
+          (click)="openNewActivity($event,day,i)" (keypress)="openNewActivity($event,day,i)">
+          <div class="activity-container">
+            <div class="date-container">
+              <div class="date"
+                [ngClass]="{'today':day?.date?.toDateString() == currentDate?.toDateString(), 'sunday':day.weekday == 0}">
+                {{ day.day }}
+              </div>
+            </div>
+
+            <div>
+              <div class="activities">
+                @for(a of day?.activities;track a){
+                <div class="act" [ngClass]="{'creator':a.createdBy === userProfile.id}">
+                  <mat-icon class="close-act" (click)="deleteAct($event,a,day)">close</mat-icon>
+                  <span class="activity"
+                    matTooltip="{{a?.employeeDetails?.name+' : '+ a.activityType.replace('_',' ')+' : '+a.clientName+' : '+a.activityStartTime+'-'+a.activityEndTime}}"
+                    (click)="openActivity($event,a,day)" (keypress)="openActivity($event,a,day)"
+                    [style]="{'background':a.backgroundColour, 'color':a.textColour}">
+                    <ng-container *ngIf="a?.employeeDetails.name.length <= 10; else largeName">
+                      {{a?.employeeDetails?.name ||'-'}}
+                    </ng-container>
+                    <ng-template #largeName>
+                      {{a?.employeeDetails?.name.slice(0,9) ||'-'}}...
+                    </ng-template>
+
+                  </span>
+                </div>
+                }
+              </div>
+
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+      <div class="month-navigate nav-next" (click)="nextMonth()" id="next-month"
+        matTooltip="{{GlobalConstants.NEXT+' '+GlobalConstants.MONTH}}" matTooltipPosition="before">
+        <div class="month-nav-btn">
+          <mat-icon>
+            keyboard_double_arrow_right
+          </mat-icon>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div cdkDragBoundary=".main-calendar-container" cdkDrag class="popup" id="popup-box">
+    <div class="d-flex justify-content-between" style="cursor: grab;">
+      <div class="arround-div">
+        <img src="../../../../assets/images/small-icon.png" alt="">
+      </div>
+      <div class="date-header-div">
+        <div class="header-date">
+          {{currentEvent?.date | date:'dd MMM yyyy'}}
+        </div>
+      </div>
+      <div class="arround-div" style="cursor: context-menu;">
+        <button (click)="hide($event)" mat-icon-button class="close-popup">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+    <hr>
+    <div class="act-form">
+      <div>
+        <form [formGroup]="activityForm">
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="title">{{GlobalConstants.ACTIVITY}} {{GlobalConstants.TYPE}}</label>
+              <select class="form-control" formControlName="activityType"
+                [ngClass]="{'field-invalid':activityForm?.get('activityType')?.errors?.['required'] && invalidForm}">
+                <option value="" selected disabled hidden>{{GlobalConstants.SELECT}}</option>
+                <option *ngFor="let t of activityType" [value]="t">{{t.replace('_',' ')}} </option>
+              </select>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label for="activityStatus">{{GlobalConstants.ACTIVITY}} {{GlobalConstants.STATUS}}</label>
+              <input *ngIf="!updateAct" readonly type="text" formControlName="activityStatus" class="form-control">
+              <select *ngIf="updateAct" class="form-control" formControlName="activityStatus" id="activityStatus"
+                (change)="statusSelected($event)"
+                [ngClass]="{'field-invalid':activityForm?.get('activityStatus')?.errors?.['required'] && invalidForm}">
+                <option value="" selected disabled hidden>{{GlobalConstants.SELECT}}</option>
+                <option *ngFor="let s of activityStatus" [value]="s">{{s.replace('_',' ')}} </option>
+              </select>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label for="timepick">{{GlobalConstants.ACTIVITY+' '+GlobalConstants. START+'
+                '+GlobalConstants.TIME}}</label>
+              <input
+                [ngClass]="{'field-invalid':activityForm?.get('activityStartTime')?.errors?.['required'] && invalidForm}"
+                [ngxTimepicker]="picker" class="form-control" readonly formControlName="activityStartTime">
+              <ngx-material-timepicker #picker></ngx-material-timepicker>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label for="timepick">{{GlobalConstants.ACTIVITY+' '+GlobalConstants. END+'
+                '+GlobalConstants.TIME}}</label>
+              <input
+                [ngClass]="{'field-invalid':activityForm?.get('activityEndTime')?.errors?.['required'] && invalidForm}"
+                [min]="activityForm?.get('activityStartTime')?.value" [ngxTimepicker]="picker2" [min]="activityForm?.get('activityStartTime')?.value" class="form-control"
+                readonly formControlName="activityEndTime">
+              <ngx-material-timepicker #picker2></ngx-material-timepicker>
+            </div>
+
+            <div class="form-group col-md-6">
+              <label for="employeeDetails">{{GlobalConstants.SELECT}} {{GlobalConstants.EMPLOYEE}}</label>
+              <select class="form-control" formControlName="employeeDetails" id="employeeDetails"
+                [ngClass]="{'field-invalid':activityForm?.get('employeeDetails')?.errors?.['required'] && invalidForm}">
+                <option value="" selected disabled hidden>{{GlobalConstants.SELECT}}</option>
+                <option *ngFor="let e of employees" [ngValue]="e"
+                  [selected]="e.employeeCode === activityForm?.value?.employeeDetails?.employeeCode">{{e.name}}
+                </option>
+              </select>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="timepick">{{GlobalConstants.CLIENT+' '+GlobalConstants. NAME}}</label>
+              <input type="text"
+                [ngClass]="{'field-invalid':activityForm?.get('clientName')?.errors?.['required'] && invalidForm}"
+                class="form-control" formControlName="clientName">
+            </div>
+            <!-- <div class="form-group col-md-6 d-flex">
+            <div class="d-flex justify-content-center align-items-center">
+              <label for="">
+                {{GlobalConstants.BACKGROUND+' '+GlobalConstants.COLOR}}
+              </label>
+            </div>
+            <div [matMenuTriggerFor]="menu" class="color-picker bg-color" [style]="{'background':activityBackground}">
+            </div>
+            <mat-menu #menu="matMenu">
+              <div mat-menu-item>
+                <div class="d-flex">
+                  <div *ngFor="let c of backgroundColors" [style]="{'background':c}" class="bg-color"
+                    [ngClass]="{'selected-color':c===activityBackground}" (click)="colorSelected(c)"></div>
+                </div>
+              </div>
+            </mat-menu>
+          </div>
+          <div class="form-group col-md-6 d-flex">
+            <div class="d-flex justify-content-center align-items-center">
+              <label for="">
+                {{GlobalConstants.TEXT+' '+GlobalConstants.COLOR}}
+              </label>
+            </div>
+            <div [matMenuTriggerFor]="menu2" class="color-picker bg-color" [style]="{'background':activityText}">
+            </div>
+            <mat-menu #menu2="matMenu">
+              <div mat-menu-item>
+                <div class="d-flex">
+                  <div *ngFor="let c of textColors" [style]="{'background':c}" class="bg-color"
+                    [ngClass]="{'selected-color':c===activityText}" (click)="textColorSelected(c)"></div>
+                </div>
+              </div>
+            </mat-menu>
+          </div> -->
+
+            <div class="form-group col-md-12">
+              <label for="activityDetails">{{GlobalConstants.ACTIVITY}} {{GlobalConstants.DETAILS}}</label>
+              <textarea (click)="$event.stopPropagation()"
+                [ngClass]="{'field-invalid':activityForm?.get('activityDetails')?.errors?.['required'] && invalidForm}"
+                class="form-control" formControlName="activityDetails" id="activityDetails">
+            </textarea>
+            </div>
+            @if(activityForm.get('notes')){
+
+            <div class="form-group col-md-12">
+              <label for="notes">{{GlobalConstants.NOTES}}</label>
+              <textarea (click)="$event.stopPropagation()"
+                [ngClass]="{'field-invalid':activityForm?.get('notes')?.errors?.['required'] && invalidForm}"
+                class="form-control" formControlName="notes" id="notes"></textarea>
+            </div>
+            }
+          </div>
+
+        </form>
+        <div class="bottom-btns">
+          <button mat-raised-button (click)="hide()">Cancel</button>
+          <button *ngIf="!updateAct" mat-raised-button class="save-btn"
+            (click)="createActivity()">{{GlobalConstants.SAVE}}</button>
+          <button *ngIf="currentActivity.createdBy === userProfile.id && updateAct" mat-raised-button class="save-btn"
+            (click)="updateActivity()">{{GlobalConstants.UPDATE}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

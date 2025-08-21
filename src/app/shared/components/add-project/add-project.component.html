@@ -1,0 +1,468 @@
+<div>
+    <mat-card>
+        <mat-card-header class="card-head">
+            <div class="head">
+                <div class="back-btn" (click)="goBack()">
+                    <mat-icon aria-hidden="false" aria-label="Example home icon" fontIcon="arrow_back_ios"></mat-icon>
+                </div>
+                <div class="head-txt">
+                    @if(view){ {{GlobalConstants.VIEW}} {{GlobalConstants.PROJECT}} }
+                    @if(!view){ {{GlobalConstants.ADD}} {{GlobalConstants.PROJECT}} }
+                </div>
+            </div>
+            @if(view){
+            <button mat-icon-button class="edit-enable-btn"
+                [matTooltip]="edit ? GlobalConstants.EDIT+' '+GlobalConstants.OFF : GlobalConstants.EDIT "
+                (click)="editForm()">
+                <mat-icon *ngIf="!edit" matTooltip="{{GlobalConstants.EDIT}}">edit</mat-icon>
+                <mat-icon *ngIf="edit" matTooltip="{{GlobalConstants.EDIT}} {{GlobalConstants.OFF}}">edit_off</mat-icon>
+            </button>
+            }
+        </mat-card-header>
+        <mat-card-content>
+            <div class="add-form">
+                <form [formGroup]="projectForm">
+                    <div class="col-md-12 row">
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="clientName">{{GlobalConstants.CLIENT}} {{GlobalConstants.NAME}}*</label>
+                            <!-- <input type="text" class="form-control" id="clientName" formControlName="clientName"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CLIENT}} {{GlobalConstants.NAME}}"> -->
+                                <select 
+    class="form-control" 
+    id="clientId" 
+    formControlName="clientId"
+    (change)="onClientSelect($event)">
+    <option selected hidden disabled value="">Select Client</option>
+    <option *ngFor="let c of activeClients" [value]="c.id"> {{c.name}} </option>
+</select>
+
+<small *ngIf="projectForm.get('clientId')?.errors?.['required'] && isFormInvalid"
+class="error-msg">
+{{GlobalConstants.CLIENT}} {{GlobalConstants.IS_REQUIRED}}
+</small>
+                        </div>
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="projectName">{{GlobalConstants.PROJECT}} {{GlobalConstants.NAME}}*</label>
+                            <input type="text" class="form-control" id="projectName" formControlName="projectName"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.PROJECT}} {{GlobalConstants.NAME}}">
+                            <small *ngIf="projectForm.get('projectName')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.PROJECT}} {{GlobalConstants.NAME}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="type">{{GlobalConstants.PROJECT}} {{GlobalConstants.TYPE}}*</label>
+                            <select formControlName="type" class="form-control" id="type"
+                                (change)="projectTypeChanged($event)">
+                                <option value="" selected disabled hidden>{{GlobalConstants.SELECT}}</option>
+                                @for(type of projectTypes;track type){
+                                <option [value]="type">
+                                    {{type}}
+                                </option>
+                                }
+                            </select>
+                            <small *ngIf="projectForm.get('type')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.PROJECT}} {{GlobalConstants.TYPE}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="leadBy">{{GlobalConstants.LEADBY}}*</label>
+                            <select formControlName="leadBy" class="form-control" id="leadBy">
+                                <option value="" [selected]="!projectForm?.value?.leadBy" disabled hidden>
+                                    {{GlobalConstants.SELECT}}</option>
+                                <option *ngIf="!teamMembers?.length" value="" disabled>{{GlobalConstants.NO_DATA_AVAILABLE}}</option>
+                                <option *ngFor="let m of teamMembers" [value]="toStringOb(m)" >
+                                    {{m.name}}
+                                </option>
+                            </select>
+                            <small *ngIf="projectForm.get('leadBy')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.LEADBY}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="managedBy">{{GlobalConstants.MANAGEDBY}}*</label>
+                            <select formControlName="managedBy" class="form-control" id="managedBy">
+                                <option value="" [selected]="!projectForm?.value?.managedBy" disabled hidden>
+                                    {{GlobalConstants.SELECT}}</option>
+                                @if(!teamMembers?.length){
+                                <option value="" disabled>{{GlobalConstants.NO_DATA_AVAILABLE}}</option>
+                                }
+                                @for(m of teamMembers;track m){
+                                <option [value]="toStringOb(m)">
+                                    {{m.name}}
+                                </option>
+                                }
+                            </select>
+                            <small *ngIf="projectForm.get('managedBy')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.MANAGEDBY}} {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+
+                        @if(projectForm.get('clientBudget')){
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="clientBudget">{{GlobalConstants.CLIENT}} {{GlobalConstants.BUDGET}}*</label>
+                            <input type="numer" (input)="expectedProfitInput($event)" class="form-control"
+                                id="clientBudget" formControlName="clientBudget"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.CLIENT}} {{GlobalConstants.BUDGET}}">
+                            <small *ngIf="projectForm.get('clientBudget')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.CLIENT}} {{GlobalConstants.BUDGET}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="expectedEndDate">{{GlobalConstants.START}}
+                                {{GlobalConstants.DATE}}*</label>
+                            <input type="date" class="form-control" id="startDate" formControlName="startDate">
+                            <small *ngIf="projectForm.get('startDate')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.START}} {{GlobalConstants.DATE.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="expectedEndDate">{{GlobalConstants.EXPECTED}} {{GlobalConstants.END}}
+                                {{GlobalConstants.DATE}}*</label>
+                            <input type="date" class="form-control" id="expectedEndDate"
+                                formControlName="expectedEndDate">
+                            <small *ngIf="projectForm.get('expectedEndDate')?.errors?.['required'] && isFormInvalid"
+                                class="error-msg">{{GlobalConstants.EXPECTED}} {{GlobalConstants.END.toLowerCase()}}
+                                {{GlobalConstants.DATE.toLowerCase()}}
+                                {{GlobalConstants.IS_REQUIRED}}</small>
+                        </div>
+                        <div class="form-group mb-2 col-md-2">
+                            <label for="expectedProfitPercentage">{{GlobalConstants.EXPECTED}}
+                                {{GlobalConstants.PROFIT}}(%)</label>
+                            <input type="number" class="form-control" id="expectedProfitPercentage"
+                                (input)="expectedProfitInput($event)" formControlName="expectedProfitPercentage">
+                        </div>
+                        <div class="form-group mb-2 col-md-2" *ngIf="f.expectedProfitAmount.value">
+                            <label for="expectedProfitAmount">{{GlobalConstants.EXPECTED}}
+                                {{GlobalConstants.PROFIT}}</label>
+                            <input [value]="f.expectedProfitAmount.value" readonly class="form-control" type="text"
+                                name="" id="">
+                        </div>
+                        }
+                        @if(view){
+                        <!-- <div class="form-group mb-2 col-md-4 p-active">
+                            <div>
+                                <label for="isActive">{{GlobalConstants.IS_ACTIVE}}</label> &nbsp;
+                            </div>
+                            <div>
+                                <input type="checkbox" class="" id="isActive" formControlName="isActive">
+                            </div>
+                        </div> -->
+                        <div class="form-group mb-2 col-md-4">
+                            <label for="managedBy">{{GlobalConstants.PROJECT}} {{GlobalConstants.STATUS}}</label>
+                            <select formControlName="projectStatus" class="form-control" id="projectStatus">
+                                <option value="" disabled selected hidden>{{GlobalConstants.SELECT}}</option>
+                                @for(ps of projectStatus;track ps){
+                                <option [ngValue]="ps" >
+                                    {{ps}}
+                                </option>
+                                }
+                            </select>
+                        </div>
+                        }
+                        @if(f.type.value == projectTypes[0] ){
+                            <div class="form-group mb-2 col-md-4 ">
+                                    <label for="isActive">{{GlobalConstants.TOTAL}} {{GlobalConstants.EFFORTS}}</label> &nbsp;
+                                    <input class="form-control" type="text" readonly id="isActive" [value]="f.totalEffort.value">
+                            </div>
+                        }
+
+                        <div class="form-group mb-2 col-md-12">
+                            <label for="description">{{GlobalConstants.PROJECT}} {{GlobalConstants.DESCRIPTION}}</label>
+                            <textarea type="text" class="form-control" id="description" formControlName="description"
+                                placeholder="{{GlobalConstants.ENTER}} {{GlobalConstants.PROJECT}} {{GlobalConstants.DESCRIPTION}}"></textarea>
+                        </div>
+
+                        <div class="mt-2">
+                            <div class="add-emp-head">
+                              <div class="title">
+                                {{ GlobalConstants.EMPLOYEES }}
+                              </div>
+                              <div class="float-right">
+                                <button class="add-emp-btn icn-btn" mat-icon-button *ngIf="edit" (click)="addEmployee()" matTooltip="{{GlobalConstants.ADD}} {{GlobalConstants.EMPLOYEE}}">
+                                  <mat-icon>add</mat-icon>
+                                </button>
+                              </div>
+                            </div>
+                          
+                            @if (!edit && view) {
+                              <table class="table">
+                                <thead>
+                                  <tr>
+                                    <th>{{ GlobalConstants.WORKING }} {{ GlobalConstants.EMPLOYEE }}</th>
+                                    <th>{{ GlobalConstants.SELECTED }} {{ GlobalConstants.EMPLOYEE }}</th>
+                                    <th>{{ GlobalConstants.EMPLOYEE }} {{ GlobalConstants.SALARY }}</th>
+                                    <ng-container *ngIf="f.type.value === projectTypes[1]">
+                                      <th>{{ GlobalConstants.CLIENT_RATE }}</th>
+                                      <th>{{ GlobalConstants.TAX }}(%)</th>
+                                      <th>{{ GlobalConstants.PROFIT }}</th>
+                                    </ng-container>
+                                    <ng-container *ngIf="f.type.value === projectTypes[0]">
+                                      <th>{{ GlobalConstants.MONTS }} </th>
+                                      <th>{{ GlobalConstants.EMPLOYEE }} {{ GlobalConstants.COST }}</th>
+                                    </ng-container>
+                                    <th>{{ GlobalConstants.WORKING_STATUS }}</th>
+                                    <th>{{ GlobalConstants.START }} {{ GlobalConstants.DATE }}</th>
+                                    <th>{{ GlobalConstants.END }} {{ GlobalConstants.DATE }}</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  @for (emp of employeesList; track emp) {
+                                    <ng-container *ngIf="emp.workStatus !== 'STOPPED'">
+                                      <tr>
+                                        <td>{{ emp.workingEmployeeName || '-' }}</td>
+                                        <td>{{ emp.selectedEmployeeName || '-' }}</td>
+                                        <td>{{ emp.employeeSalary || '-' }}</td>
+                          
+                                        <ng-container *ngIf="f.type.value === projectTypes[1]">
+                                          <td>{{ emp.outSourceCost || '-' }}</td>
+                                          <td>{{ emp.taxPercentage || '-' }}</td>
+                                          <td>
+                                            <div class="profilt-amount" [ngClass]="{ 'green-flag': emp.flagType == 'GREEN', 'red-flag': emp.flagType == 'RED' }">
+                                              {{ emp.profitAmount || '-' }}
+                                            </div>
+                                          </td>
+                                        </ng-container>
+                          
+                                        <ng-container *ngIf="f.type.value === projectTypes[0]">
+                                          <td>{{ emp.month }}</td>
+                                          <td>{{ emp.projectEmployeeCost }}</td>
+                                        </ng-container>
+                          
+                                        <td>{{ emp.workStatus || '-' }}</td>
+                                        <td>{{ emp.startDate ? (emp.startDate | date: 'dd/MM/yyyy') : '-' }}</td>
+                                        <td>{{ emp.endDate ? (emp.endDate | date: 'dd/MM/yyyy') : '-' }}</td>
+                                      </tr>
+                                    </ng-container>
+                                  }
+                                </tbody>
+                              </table>
+                            }
+                          
+
+                            @if(edit){
+                            <ng-container formArrayName="projectEmployeeDetails"  >
+                                @for(emp of allEmployees.controls; track emp;let i=$index){
+                                    @if(emp.value.workStatus !== 'STOPPED' || recentlyStoppedEmployees.has(i)) {
+                                <div   class="col-md-12 row mb-3 emp-details0" [formGroupName]="i" [id]="'e-'+i" >
+                                    <div class="emp-details1 row" >
+
+                                        <div class="col-md-2 mb-1 add-emp-group add-emp-group form-group">
+                                            <label for="eName-{{i}}">{{GlobalConstants.SELECTED}}
+                                                {{GlobalConstants.EMPLOYEE}}*</label>
+                                            <select  formControlName="selectedEmployeeCode"  id="eName-{{i}}"
+                                                class="form-control add-emp-field" (change)="employeeSelected($event,i)"
+                                                
+                                                [ngClass]="allEmployees.at(i).get('selectedEmployeeCode')?.errors?.['required'] && isFormInvalid ?'field-invalid':''" 
+                                                 >
+                                                <option value="" selected disabled hidden>{{GlobalConstants.SELECT}}
+                                                </option>
+                                                @if(!employees.length){
+                                                <option value="" disabled>{{GlobalConstants.NO_DATA_AVAILABLE}}</option>
+                                                }
+                                                <option *ngFor="let employee of employees"
+                                                    [value]="employee.employeeCode">
+                                                    {{employee.name}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="weName-{{i}}">{{GlobalConstants.WORKING}}
+                                                {{GlobalConstants.EMPLOYEE}}*</label>
+                                            <select formControlName="workingEmployeeCode" id="weName-{{i}}"
+                                                class="form-control add-emp-field"
+                                                (change)="workingEmployeeSelected($event,i)"
+                                                [ngClass]="allEmployees.at(i).get('workingEmployeeCode')?.errors?.['required'] && isFormInvalid ?'field-invalid':''">
+                                                <option value="" selected disabled hidden>{{GlobalConstants.SELECT}}
+                                                </option>
+                                                @if(!employees.length){
+                                                <option value="" disabled>{{GlobalConstants.NO_DATA_AVAILABLE}}</option>
+                                                }
+                                                <option *ngFor="let employee of employees"
+                                                    [value]="employee.employeeCode">
+                                                    {{employee.name}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="">{{GlobalConstants.SALARY}}</label>
+                                            <input type="number" class="form-control add-emp-field"
+                                                placeholder="{{GlobalConstants.SALARY}}"
+                                                formControlName="employeeSalary">
+                                        </div>
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="">{{GlobalConstants.SEATING}} {{GlobalConstants.COST}}*</label>
+                                            <input type="number" class="form-control add-emp-field"
+                                                placeholder="{{GlobalConstants.ENTER}}" formControlName="sittingCharges"
+                                                (focusout)="calculate(i)"
+                                                [ngClass]="(allEmployees.at(i).get('sittingCharges')?.errors?.['required'] ||  allEmployees.at(i).get('sittingCharges')?.errors?.['nonZeroInvalid']) && isFormInvalid ?'field-invalid':''">
+                                        </div>
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="">{{GlobalConstants.OTHER}} {{GlobalConstants.COST}}</label>
+                                            <input type="number" class="form-control add-emp-field"
+                                                placeholder="{{GlobalConstants.ENTER}}" formControlName="otherExpenses"
+                                                (focusout)="calculate(i)">
+                                        </div>
+                                        @if(allEmployees.at(i).get('outSourceCost')){
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="">{{GlobalConstants.CLIENT_RATE}}*</label>
+                                            <input type="number" class="form-control add-emp-field"
+                                                placeholder="{{GlobalConstants.ENTER}}" formControlName="outSourceCost"
+                                                (focusout)="calculate(i)"
+                                                [ngClass]="(allEmployees.at(i).get('outSourceCost')?.errors?.['required'] || allEmployees.at(i).get('outSourceCost')?.errors?.['nonZeroInvalid']) && isFormInvalid ?'field-invalid':''">
+                                        </div>
+                                        }
+
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="workingStatus-{{i}}">{{GlobalConstants.WORKING_STATUS}}*</label>
+                                            <select  formControlName="workStatus" id="workingStatus-{{i}}"
+                                                (change)="workStatusChanged($event,i)"
+                                                class="form-control add-emp-field"
+                                                [ngClass]="allEmployees.at(i).get('workStatus')?.errors?.['required'] && isFormInvalid ?'field-invalid':''"
+                                                >
+                                                <option value="" selected disabled hidden>{{GlobalConstants.SELECT}}
+                                                </option>
+                                                <option *ngFor="let status of workingStatus" [value]="status">
+                                                    {{status}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="">{{GlobalConstants.START}} {{GlobalConstants.DATE}}*</label>
+                                            <input  type="date" class="form-control add-emp-field"
+                                                formControlName="startDate" (change)="dateChanged($event)"
+                                                [ngClass]="allEmployees.at(i).get('startDate')?.errors?.['required'] && isFormInvalid ?'field-invalid':''">
+                                        </div>
+                                        @if(view && emp.value.workStatus == GlobalConstants.STATUS_STOPPED){
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="">{{GlobalConstants.END}} {{GlobalConstants.DATE}}</label>
+                                            <input  type="date" class="form-control add-emp-field"
+                                                formControlName="endDate"
+                                                [ngClass]="allEmployees.at(i).get('endDate')?.errors?.['required'] && isFormInvalid ?'field-invalid':''">
+                                        </div>
+                                        }
+                                        @if(allEmployees.at(i).get('month')){
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label for="">{{GlobalConstants.MONTS}}</label>
+                                            <input   type="number" class="form-control add-emp-field"
+                                                (input)="calculate(i)" formControlName="month"
+                                                [ngClass]="allEmployees.at(i).get('month')?.errors?.['required'] && isFormInvalid ?'field-invalid':''">
+                                        </div>
+                                        }
+
+                                        @if(emp.value.projectEmployeeCost>0){
+                                        <div class="col-md-2 mb-1 add-emp-group form-group">
+                                            <label>{{GlobalConstants.EMPLOYEE}} {{GlobalConstants.COST}}:</label>
+                                            <input type="number" readonly class="form-control add-emp-field"
+                                                [value]="emp.value.projectEmployeeCost">
+                                        </div>
+
+                                        }
+                                    </div>
+
+                                    <div class="row mt-2 ">
+                                        @if(f.type.value === projectTypes[1]){
+                                        <div class="col-md-2 add-emp-group form-group">
+                                            <input type="checkbox" class="" id="tax-{{i}}"
+                                                formControlName="isTaxApplicable" (change)="taxApplicable($event,i)">
+                                            <label for="tax-{{i}}">&nbsp; {{GlobalConstants.IS_TAX_APPLICABLE}}</label>
+                                        </div>
+
+                                        <div class="col-md-2 add-emp-group form-group">
+                                            @if(emp.value.isTaxApplicable){
+                                            <label for="per-{{i}}">{{GlobalConstants.TAX}}(%)</label>
+                                            <input id="per-{{i}}" type="number" (change)="calculate(i)"
+                                                [readonly]="!emp.value.isTaxApplicable"
+                                                class="form-control add-emp-field" formControlName="taxPercentage"
+                                                placeholder="{{GlobalConstants.TAX}}(%)"
+                                                [ngClass]="(allEmployees.at(i).get('taxPercentage')?.errors?.['required'] || allEmployees.at(i).get('taxPercentage')?.errors?.['nonZeroInvalid'] ) && isFormInvalid ?'field-invalid':''">
+                                            }
+                                        </div>
+
+                                        <div class="col-md-4 add-emp-group form-group">
+                                            @if(f.type.value === projectTypes[1]){
+                                            <label>{{GlobalConstants.PROFIT}}:</label>&nbsp;<span>{{emp.value.profitAmount}}</span>
+                                            }
+                                        </div>
+                                        }
+                                        @if(f.type.value === projectTypes[0]){
+                                            <div class="col-md-8"></div>
+                                        }
+                                        <div class="col-md-4 add-emp-group p-0 remove-btn-container">
+                                            @if(allEmployees.length>1 && !emp.value.id){
+                                            <div class="remove-btn">
+                                                <button mat-raised-button
+                                                    matTooltip="{{GlobalConstants.REMOVE}} {{GlobalConstants.EMPLOYEE}}"
+                                                    (click)="removeEmployee(i)">{{GlobalConstants.REMOVE}}</button>
+                                            </div>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                }}
+                            </ng-container>
+                            }
+                        
+                            
+                        </div>
+
+                        <h5 class="mt-4 mb-2">Stopped Employees</h5>
+                        <table class="table table-bordered">
+                          <thead>
+                            <tr>
+                              <th>{{ GlobalConstants.WORKING }} {{ GlobalConstants.EMPLOYEE }}</th>
+                              <th>{{ GlobalConstants.SELECTED }} {{ GlobalConstants.EMPLOYEE }}</th>
+                              <th>{{ GlobalConstants.EMPLOYEE }} {{ GlobalConstants.SALARY }}</th>
+                      
+                              <ng-container *ngIf="f.type.value === projectTypes[0]">
+                                <th>{{ GlobalConstants.MONTS }}</th>
+                                <th>{{ GlobalConstants.EMPLOYEE }} {{ GlobalConstants.COST }}</th>
+                              </ng-container>
+                      
+                              <th>{{ GlobalConstants.WORKING_STATUS }}</th>
+                              <th>{{ GlobalConstants.START }} {{ GlobalConstants.DATE }}</th>
+                              <th>{{ GlobalConstants.END }} {{ GlobalConstants.DATE }}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (emp of employeesList; track emp) {
+                              <ng-container *ngIf="emp.workStatus === 'STOPPED'">
+                                <tr>
+                                  <td>{{ emp.workingEmployeeName || '-' }}</td>
+                                  <td>{{ emp.selectedEmployeeName || '-' }}</td>
+                                  <td>{{ emp.employeeSalary || '-' }}</td>
+                      
+                                  <ng-container *ngIf="f.type.value === projectTypes[0]">
+                                    <td>{{ emp.month || '-' }}</td>
+                                    <td>{{ emp.projectEmployeeCost || '-' }}</td>
+                                  </ng-container>
+                      
+                                  <td>{{ emp.workStatus || '-' }}</td>
+                                  <td>{{ emp.startDate ? (emp.startDate | date: 'dd/MM/yyyy') : '-' }}</td>
+                                  <td>{{ emp.endDate ? (emp.endDate | date: 'dd/MM/yyyy') : '-' }}</td>
+                                </tr>
+                              </ng-container>
+                            }
+                          </tbody>
+                        </table>
+
+
+                    </div>
+                </form>
+            </div>
+        </mat-card-content>
+        <mat-card-actions>
+            <div class="col-md-12 form-action">
+                <button mat-raised-button type="reset" (click)="cancel($event)"
+                    matTooltip="{{GlobalConstants.CANCEL}}">{{GlobalConstants.CANCEL}}</button>
+                @if(view){
+                <button mat-raised-button class="add-proj-btn" [disabled]="!edit"
+                    matTooltip="{{GlobalConstants.UPDATE}}"
+                    (click)="updateProject($event)">{{GlobalConstants.UPDATE}}</button>
+                }
+                @if(!view) {
+                <button mat-raised-button class="add-proj-btn" matTooltip="{{GlobalConstants.SAVE}}"
+                    (click)="addProject($event)">{{GlobalConstants.SAVE}}</button>
+                }
+            </div>
+        </mat-card-actions>
+
+    </mat-card>
+</div>
